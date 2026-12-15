@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useFetch } from "@/lib/useFetch";
 import { apiGet, apiPost } from "@/lib/api";
 import PageHeader from "@/components/dashboard/PageHeader";
@@ -19,7 +19,7 @@ export default function AttendancePage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  async function load() {
+  const load = useCallback(async () => {
     if (!classId) {
       setRows([]);
       setLoading(false);
@@ -38,9 +38,9 @@ export default function AttendancePage() {
         }))
       );
     }
-  }
+  }, [classId, date]);
 
-  useEffect(() => { load(); /* eslint-disable-next-line */ }, [date, classId]);
+  useEffect(() => { load(); }, [load]);
 
   function setRow(id: string, patch: any) {
     setRows((prev) => prev.map((r) => (r.studentId === id ? { ...r, ...patch } : r)));
@@ -85,10 +85,10 @@ export default function AttendancePage() {
               {(classes || []).map((c) => <option key={c.id} value={c.id}>{c.name} {c.section}</option>)}
             </select>
           </div>
-          <div className="flex gap-2">
-            <button className="btn btn-ghost" onClick={() => markAll(true)} disabled={!rows.length}><CheckCircle2 className="h-4 w-4" /> Tick All</button>
-            <button className="btn btn-ghost" onClick={() => markAll(false)} disabled={!rows.length}><Square className="h-4 w-4" /> Clear All</button>
-            <button className="btn btn-primary" onClick={save} disabled={saving || !rows.length}><Save className="h-4 w-4" /> {saving ? "Saving..." : "Save Attendance"}</button>
+          <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+            <button className="btn btn-ghost flex-1 sm:flex-none" onClick={() => markAll(true)} disabled={!rows.length}><CheckCircle2 className="h-4 w-4" /> Tick All</button>
+            <button className="btn btn-ghost flex-1 sm:flex-none" onClick={() => markAll(false)} disabled={!rows.length}><Square className="h-4 w-4" /> Clear All</button>
+            <button className="btn btn-primary w-full sm:w-auto" onClick={save} disabled={saving || !rows.length}><Save className="h-4 w-4" /> {saving ? "Saving..." : "Save Attendance"}</button>
           </div>
         </div>
       </Card>

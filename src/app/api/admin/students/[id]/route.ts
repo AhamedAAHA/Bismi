@@ -48,6 +48,35 @@ export async function DELETE(_: NextRequest, { params }: { params: { id: string 
   if (error) return error;
   const student = await prisma.student.findUnique({ where: { id: params.id } });
   if (!student) return fail("Student not found.", 404);
-  await prisma.user.delete({ where: { id: student.userId } });
-  return ok();
+
+  try {
+    await prisma.$transaction(async (tx) => {
+      const fees = await tx.fee.findMany({
+        where: { studentId: student.id },
+        select: { id: true },
+      });
+
+      if (fees.length) {
+        await tx.receipt.deleteMany({
+          where: { feeId: { in: fees.map((f) => f.id) } },
+        });
+      }
+
+      await tx.emailNotification.deleteMany({ where: { studentId: student.id } });
+      await tx.teacherComment.deleteMany({ where: { studentId: student.id } });
+      await tx.leaveRequest.deleteMany({ where: { studentId: student.id } });
+      await tx.attendance.deleteMany({ where: { studentId: student.id } });
+      await tx.result.deleteMany({ where: { studentId: student.id } });
+      await tx.testAttempt.deleteMany({ where: { studentId: student.id } });
+      await tx.homeworkSubmission.deleteMany({ where: { studentId: student.id } });
+      await tx.fee.deleteMany({ where: { studentId: student.id } });
+      await tx.student.delete({ where: { id: student.id } });
+      await tx.user.delete({ where: { id: student.userId } });
+    });
+
+    return ok();
+  } catch (e) {
+    console.error(e);
+    return fail("Failed to delete student. Please try again.", 500);
+  }
 }

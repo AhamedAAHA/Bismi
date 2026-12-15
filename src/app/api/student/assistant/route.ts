@@ -27,7 +27,7 @@ async function askAimlChat(args: { question: string; context: string }) {
           {
             role: "system",
             content:
-              "You are BISMI AI Assistant for a tuition student dashboard. Give concise, correct answers. Use dashboard context if provided. If data is missing, say so clearly and suggest the exact student page to open.",
+              "You are Bismi College Study Assistant. Give concise, correct answers. Use dashboard context if provided. If data is missing, say so clearly and suggest the exact student page to open.",
           },
           {
             role: "system",
@@ -86,7 +86,9 @@ export async function POST(req: NextRequest) {
   const [ctxAttendance, ctxHomework, ctxSubmissions, ctxTests, ctxNotes, ctxResults] = await Promise.all([
     prisma.attendance.findMany({ where: { studentId: student.id }, orderBy: { date: "desc" }, take: 30 }),
     prisma.homework.findMany({
-      where: student.classId ? { OR: [{ classId: student.classId }, { classId: null }] } : {},
+      where: student.classId
+        ? { OR: [{ classId: student.classId }, { classId: null }] }
+        : { classId: null },
       orderBy: { deadline: "asc" },
       take: 8,
     }),
@@ -94,12 +96,14 @@ export async function POST(req: NextRequest) {
     prisma.test.findMany({
       where: student.classId
         ? { classId: student.classId, published: true, endTime: { gte: new Date() } }
-        : { published: true, endTime: { gte: new Date() } },
+        : { classId: null, published: true, endTime: { gte: new Date() } },
       orderBy: { startTime: "asc" },
       take: 5,
     }),
     prisma.note.findMany({
-      where: student.classId ? { OR: [{ classId: student.classId }, { classId: null }] } : {},
+      where: student.classId
+        ? { OR: [{ classId: student.classId }, { classId: null }] }
+        : { classId: null },
       orderBy: { createdAt: "desc" },
       take: 5,
     }),
@@ -160,7 +164,9 @@ export async function POST(req: NextRequest) {
   } else if (lower.includes("homework")) {
     const [homework, submissions] = await Promise.all([
       prisma.homework.findMany({
-        where: student.classId ? { OR: [{ classId: student.classId }, { classId: null }] } : {},
+        where: student.classId
+          ? { OR: [{ classId: student.classId }, { classId: null }] }
+          : { classId: null },
         orderBy: { deadline: "asc" },
       }),
       prisma.homeworkSubmission.findMany({ where: { studentId: student.id } }),
@@ -178,7 +184,9 @@ export async function POST(req: NextRequest) {
   } else if (lower.includes("test") || lower.includes("exam") || lower.includes("quiz")) {
     const now = new Date();
     const tests = await prisma.test.findMany({
-      where: student.classId ? { classId: student.classId, published: true, endTime: { gte: now } } : { published: true, endTime: { gte: now } },
+      where: student.classId
+        ? { classId: student.classId, published: true, endTime: { gte: now } }
+        : { classId: null, published: true, endTime: { gte: now } },
       orderBy: { startTime: "asc" },
       take: 5,
     });
@@ -191,7 +199,9 @@ export async function POST(req: NextRequest) {
       : "No upcoming published tests right now.";
   } else if (lower.includes("note")) {
     const notes = await prisma.note.findMany({
-      where: student.classId ? { OR: [{ classId: student.classId }, { classId: null }] } : {},
+      where: student.classId
+        ? { OR: [{ classId: student.classId }, { classId: null }] }
+        : { classId: null },
       orderBy: { createdAt: "desc" },
       take: 5,
     });
@@ -217,7 +227,9 @@ export async function POST(req: NextRequest) {
     const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const todayName = days[new Date().getDay()];
     const items = await prisma.schedule.findMany({
-      where: student.classId ? { classId: student.classId, day: todayName } : { day: todayName },
+      where: student.classId
+        ? { classId: student.classId, day: todayName }
+        : { classId: null, day: todayName },
       orderBy: { startTime: "asc" },
       take: 6,
       include: { subject: true },

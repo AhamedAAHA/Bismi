@@ -1,10 +1,16 @@
 import { NextRequest } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { prismaAuth } from "@/lib/prisma";
 import { verifyPassword, setSession, Role } from "@/lib/auth";
 import { ok, fail } from "@/lib/http";
+import { rateLimit, clientKey } from "@/lib/rateLimit";
 
 export async function POST(req: NextRequest) {
   try {
+    const rate = rateLimit({ key: clientKey(req, "login"), limit: 8, windowMs: 60 * 1000 });
+    if (!rate.allowed) {
+      return fail("Too many login attempts. Try again later.", 429);
+    }
+
     const { identifier, password, role } = await req.json();
     if (!identifier || !password || !role) {
       return fail("Please provide all required fields.");
@@ -13,11 +19,11 @@ export async function POST(req: NextRequest) {
     const wantRole = role as Role;
     let user;
     if (wantRole === "ADMIN") {
-      user = await prisma.user.findFirst({
+      user = await prismaAuth.user.findFirst({
         where: { email: String(identifier).toLowerCase().trim(), role: "ADMIN" },
       });
     } else {
-      user = await prisma.user.findFirst({
+      user = await prismaAuth.user.findFirst({
         where: { code: String(identifier).toUpperCase().trim(), role: wantRole },
         include: { student: true, parent: true },
       });
@@ -34,8 +40,8 @@ export async function POST(req: NextRequest) {
       wantRole === "STUDENT"
         ? (user as any).student?.id
         : wantRole === "PARENT"
-        ? (user as any).parent?.id
-        : undefined;
+          ? (user as any).parent?.id
+          : undefined;
 
     await setSession({
       uid: user.id,

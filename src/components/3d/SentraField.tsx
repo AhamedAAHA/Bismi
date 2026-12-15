@@ -54,8 +54,8 @@ export function SentraCoreField({
       <mesh ref={core}>
         <icosahedronGeometry args={[0.92, 2]} />
         <meshStandardMaterial
-          color="#8eefff"
-          emissive="#2fd7ff"
+          color="#D9A441"
+          emissive="#F5C76A"
           emissiveIntensity={0.42}
           roughness={0.18}
           metalness={0.52}
@@ -68,8 +68,8 @@ export function SentraCoreField({
       <mesh ref={ringA} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[1.55, 0.018, 18, 160]} />
         <meshStandardMaterial
-          color="#53f4ff"
-          emissive="#53f4ff"
+          color="#2DD4BF"
+          emissive="#2DD4BF"
           emissiveIntensity={1.2}
           roughness={0.32}
         />
@@ -77,8 +77,8 @@ export function SentraCoreField({
       <mesh ref={ringB} rotation={[Math.PI / 2, 0.5, 0.1]}>
         <torusGeometry args={[1.92, 0.012, 18, 160]} />
         <meshStandardMaterial
-          color="#8b7cff"
-          emissive="#8b7cff"
+          color="#4F46E5"
+          emissive="#4F46E5"
           emissiveIntensity={0.75}
           roughness={0.28}
         />
@@ -86,8 +86,8 @@ export function SentraCoreField({
       <mesh ref={ringC} rotation={[0.18, Math.PI / 2, 0.18]}>
         <torusGeometry args={[2.02, 0.01, 18, 180]} />
         <meshStandardMaterial
-          color="#ff65dd"
-          emissive="#ff65dd"
+          color="#D9A441"
+          emissive="#D9A441"
           emissiveIntensity={0.55}
           roughness={0.3}
         />

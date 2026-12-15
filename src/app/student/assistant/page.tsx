@@ -4,7 +4,7 @@ import { useRef, useState, useEffect } from "react";
 import { apiPost } from "@/lib/api";
 import PageHeader from "@/components/dashboard/PageHeader";
 import { Card } from "@/components/ui/Card";
-import { Brain, Send, Sparkles, User } from "lucide-react";
+import { BookOpen, Send, Sparkles, User } from "lucide-react";
 import ModuleAccent from "@/components/3d/ModuleAccent";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -19,7 +19,7 @@ const suggestions = [
 
 export default function AssistantPage() {
   const [messages, setMessages] = useState<Msg[]>([
-    { role: "ai", text: "Hi! I'm your AI Study Assistant. Ask me to explain a topic, generate MCQs, or summarize a lesson." },
+    { role: "ai", text: "Hi! I'm your Bismi Study Assistant. Ask me to explain a topic, generate MCQs, or summarize a lesson." },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -44,7 +44,7 @@ export default function AssistantPage() {
 
   return (
     <div>
-      <PageHeader title="AI Study Assistant" subtitle="Your personal tutor — explanations, MCQs and summaries." />
+      <PageHeader title="Study Assistant" subtitle="Your personal study assistant — explanations, MCQs and summaries." />
       <div className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <ModuleAccent variant="ai" height={140} className="lg:col-span-1" />
         <div className="glass card flex items-center justify-center gap-1 p-4 lg:col-span-2">
@@ -64,7 +64,7 @@ export default function AssistantPage() {
               className={`flex gap-3 ${m.role === "user" ? "flex-row-reverse" : ""}`}
             >
               <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${m.role === "user" ? "bg-brand-500 text-white" : "bg-gradient-to-br from-accent-400 to-accent-600 text-white"}`}>
-                {m.role === "user" ? <User className="h-5 w-5" /> : <Brain className="h-5 w-5" />}
+                {m.role === "user" ? <User className="h-5 w-5" /> : <BookOpen className="h-5 w-5" />}
               </div>
               <div className={`max-w-[75%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm ${m.role === "user" ? "bg-brand-500 text-white" : "glass"}`}>
                 {m.text}
@@ -73,7 +73,7 @@ export default function AssistantPage() {
           ))}
           {loading && (
             <div className="flex gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent-400 to-accent-600 text-white"><Brain className="h-5 w-5" /></div>
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent-400 to-accent-600 text-white"><BookOpen className="h-5 w-5" /></div>
               <div className="glass rounded-2xl px-4 py-2.5 text-sm text-muted">Thinking...</div>
             </div>
           )}

@@ -9,7 +9,7 @@ import OrbitalScene from "@/components/3d/OrbitalScene";
 import { Toaster, toast } from "@/components/ui/Toast";
 import { cn, initials } from "@/lib/utils";
 import { apiPost } from "@/lib/api";
-import { Menu, X, LogOut, ChevronRight, Bot, Send, Sparkles } from "lucide-react";
+import { Menu, X, LogOut, ChevronRight, BookOpen, Send, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navMap = {
@@ -40,7 +40,7 @@ export default function DashboardShell({
   const [quickAiInput, setQuickAiInput] = useState("");
   const [quickAiLoading, setQuickAiLoading] = useState(false);
   const [quickAiMessages, setQuickAiMessages] = useState<Array<{ role: "user" | "ai"; text: string }>>([
-    { role: "ai", text: "Hi! I am BISMI AI Assistant. Ask me about homework, tests, attendance, or notes." },
+    { role: "ai", text: "Hi! I am the Bismi Study Assistant. Ask me about homework, tests, attendance, or notes." },
   ]);
   const nav = navMap[role];
   const roleLabel = roleLabels[role];
@@ -84,9 +84,9 @@ export default function DashboardShell({
 
   const SidebarContent = (
     <div className="flex h-full flex-col">
-      <div className="px-5 py-5">
+      <div className="border-b border-white/[0.06] px-5 py-5">
         <Link href={nav[0].href} onClick={() => setOpen(false)}>
-          <Logo size="sm" />
+          <Logo size="md" />
         </Link>
       </div>
       <div className="mx-3 mb-3 rounded-2xl border border-[var(--border)] bg-white/[0.03] px-3 py-2">
@@ -125,10 +125,10 @@ export default function DashboardShell({
             }}
             className="w-full rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-3 py-2 text-left text-cyan-200 transition hover:bg-cyan-400/20"
           >
-            <span className="flex items-center gap-2 text-sm font-semibold">
-              <Bot className="h-4 w-4" />
-              Ask AI
-            </span>
+              <span className="flex items-center gap-2 text-sm font-semibold">
+                <BookOpen className="h-4 w-4" />
+                Study Assistant
+              </span>
           </button>
         </div>
       )}
@@ -141,12 +141,12 @@ export default function DashboardShell({
   );
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden">
-      <OrbitalScene opacity={0.2} />
+    <div className="relative min-h-screen overflow-x-clip">
+      <OrbitalScene opacity={0.12} />
       <Toaster />
 
       {/* Desktop sidebar */}
-      <aside className="glass-strong !fixed left-0 top-0 z-40 hidden h-screen w-72 border-r border-[var(--border)] lg:block">
+      <aside className="!fixed left-0 top-0 z-40 hidden h-screen w-[280px] border-r border-white/[0.08] bg-[#06101f]/95 backdrop-blur-2xl lg:block">
         {SidebarContent}
       </aside>
 
@@ -166,7 +166,7 @@ export default function DashboardShell({
               animate={{ x: 0 }}
               exit={{ x: -300 }}
               transition={{ type: "tween", duration: 0.25 }}
-              className="glass-strong !fixed left-0 top-0 z-50 h-screen w-72 max-w-[86vw] border-r border-[var(--border)] lg:hidden"
+              className="!fixed left-0 top-0 z-50 h-screen w-[280px] max-w-[86vw] border-r border-white/[0.08] bg-[#06101f]/[0.98] backdrop-blur-2xl lg:hidden"
             >
               <button
                 onClick={() => setOpen(false)}
@@ -180,7 +180,7 @@ export default function DashboardShell({
         )}
       </AnimatePresence>
 
-      {/* Student quick AI drawer */}
+      {/* Student quick study drawer */}
       {role === "STUDENT" && (
         <AnimatePresence>
           {quickAiOpen && (
@@ -189,7 +189,7 @@ export default function DashboardShell({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px]"
+                className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"
                 onClick={() => setQuickAiOpen(false)}
               />
               <motion.aside
@@ -197,17 +197,17 @@ export default function DashboardShell({
                 animate={{ x: 0, opacity: 1 }}
                 exit={{ x: 420, opacity: 0.7 }}
                 transition={{ type: "tween", duration: 0.25 }}
-                className="fixed bottom-0 right-0 z-[60] flex h-[80vh] w-full flex-col rounded-t-2xl border border-cyan-400/20 bg-slate-900/60 shadow-[0_0_40px_rgba(34,211,238,0.08)] backdrop-blur-xl sm:h-[88vh] sm:max-h-[720px] sm:w-[420px] sm:rounded-none sm:border-l sm:border-t-0"
+                className="fixed bottom-0 right-0 z-[60] flex h-[82vh] w-full flex-col rounded-t-2xl border border-white/10 bg-[#071120]/95 shadow-[0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-2xl sm:bottom-4 sm:right-4 sm:h-[min(720px,calc(100vh-2rem))] sm:w-[430px] sm:rounded-3xl sm:border"
               >
                 <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-cyan-200">BISMI AI Assistant</p>
+                    <p className="truncate text-sm font-bold text-[#2DD4BF]">Bismi Study Assistant</p>
                     <p className="text-xs text-muted">Quick student help</p>
                   </div>
                   <button
                     onClick={() => setQuickAiOpen(false)}
                     className="rounded-lg p-1.5 text-muted transition hover:bg-white/10 hover:text-white"
-                    aria-label="Close AI assistant"
+                    aria-label="Close study assistant"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -262,24 +262,24 @@ export default function DashboardShell({
       {/* Main */}
       <div className="dashboard-main min-h-screen w-full lg:ml-[280px] lg:w-[calc(100%-280px)]">
         {/* Navbar */}
-        <header className="sticky top-0 z-30 w-full border-b border-white/10 bg-slate-900/40 px-4 py-3 backdrop-blur-xl shadow-[0_0_40px_rgba(34,211,238,0.05)] sm:px-6">
+        <header className="sticky top-0 z-30 w-full border-b border-white/[0.08] bg-[#050A14]/[0.78] px-4 py-3 backdrop-blur-2xl sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
               <button
                 onClick={() => setOpen(true)}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] lg:hidden"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] lg:hidden"
                 aria-label="Open navigation"
               >
                 <Menu className="h-5 w-5" />
               </button>
-              <div className="hidden min-w-0 items-center gap-1.5 text-sm text-muted sm:flex">
+              <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted sm:text-sm">
                 <span className="shrink-0">{roleLabel}</span>
                 <ChevronRight className="h-4 w-4 shrink-0" />
                 <span className="truncate font-semibold text-[var(--text)]">{current.label}</span>
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-3">
-              <div className="flex min-w-0 items-center gap-2.5 rounded-full border border-[var(--border)] bg-white/[0.03] px-2.5 py-1.5">
+              <div className="flex min-w-0 items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1.5">
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent-400 to-brand-500 text-xs font-extrabold text-[#03111f]">
                   {initials(userName)}
                 </div>
@@ -293,12 +293,12 @@ export default function DashboardShell({
         </header>
 
         {/* Page content */}
-        <main className="w-full px-4 pt-6 pb-4 sm:px-6 sm:pt-6">
+        <main className="mx-auto w-full max-w-[1600px] px-4 pb-16 pt-6 sm:px-6 sm:pt-7 lg:px-8">
           <motion.div
             key={pathname}
-            initial={{ opacity: 0, y: 0 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
             {children}
           </motion.div>

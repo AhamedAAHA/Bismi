@@ -1,8 +1,8 @@
 import { NextRequest } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { prisma, prismaAuth } from "@/lib/prisma";
 import { ok, fail } from "@/lib/http";
 import { currentStudent } from "@/lib/portal";
-import { hashPassword, verifyPassword } from "@/lib/auth";
+import { hashPassword, verifyPassword, clearSession } from "@/lib/auth";
 
 export async function GET() {
   const student = await currentStudent();
@@ -31,13 +31,18 @@ export async function PUT(req: NextRequest) {
   }
 
   if (b.currentPassword && b.newPassword) {
-    const valid = await verifyPassword(b.currentPassword, student.user.password);
+    const user = await prismaAuth.user.findUnique({
+      where: { id: student.userId },
+      select: { password: true },
+    });
+    const valid = user && (await verifyPassword(b.currentPassword, user.password));
     if (!valid) return fail("Current password is incorrect.");
-    if (b.newPassword.length < 4) return fail("New password must be at least 4 characters.");
+    if (b.newPassword.length < 8) return fail("New password must be at least 8 characters.");
     await prisma.user.update({
       where: { id: student.userId },
       data: { password: await hashPassword(b.newPassword) },
     });
+    await clearSession();
   }
   return ok();
 }

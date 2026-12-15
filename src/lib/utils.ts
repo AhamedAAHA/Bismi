@@ -2,12 +2,18 @@ export function cn(...classes: (string | false | null | undefined)[]): string {
   return classes.filter(Boolean).join(" ");
 }
 
+const IST = "Asia/Kolkata";
+
+export function toISTDate(d: Date = new Date()): Date {
+  return new Date(d.toLocaleString("en-US", { timeZone: IST }));
+}
+
 export function todayStr(d: Date = new Date()): string {
-  return d.toISOString().slice(0, 10);
+  return toISTDate(d).toISOString().slice(0, 10);
 }
 
 export function nowTimeStr(d: Date = new Date()): string {
-  return d.toTimeString().slice(0, 5);
+  return toISTDate(d).toTimeString().slice(0, 5);
 }
 
 export function formatDate(input?: string | Date | null): string {
@@ -42,12 +48,40 @@ export function currency(n: number): string {
   }).format(n || 0);
 }
 
+export function randomInt(max: number): number {
+  const cryptoAny = crypto as {
+    randomInt?: (max: number) => number;
+    getRandomValues?: (buf: Uint32Array) => void;
+  } | undefined;
+  if (cryptoAny?.randomInt) return cryptoAny.randomInt(max);
+  const buf = new Uint32Array(1);
+  if (cryptoAny?.getRandomValues) {
+    cryptoAny.getRandomValues(buf);
+    return buf[0] % max;
+  }
+  return Math.floor(Math.random() * max);
+}
+
 export function randomCode(prefix = "", len = 4): string {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let s = "";
-  for (let i = 0; i < len; i++)
-    s += chars[Math.floor(Math.random() * chars.length)];
+  for (let i = 0; i < len; i++) s += chars[randomInt(chars.length)];
   return `${prefix}${s}`;
+}
+
+export function randomPassword(len = 14): string {
+  const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  const lower = "abcdefghijkmnopqrstuvwxyz";
+  const digits = "23456789";
+  const symbols = "!@#$%^&*-_=+";
+  const all = upper + lower + digits + symbols;
+  const pick = (pool: string) => pool[randomInt(pool.length)];
+  let s = pick(upper) + pick(lower) + pick(digits) + pick(symbols);
+  for (let i = s.length; i < len; i++) s += pick(all);
+  return s
+    .split("")
+    .sort(() => randomInt(2) - 0.5)
+    .join("");
 }
 
 export function initials(name: string): string {

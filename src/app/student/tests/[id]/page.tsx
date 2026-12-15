@@ -73,7 +73,7 @@ export default function ExamPage() {
           transition={{ type: "spring", stiffness: 200, damping: 18 }}
         >
         <Card strong className="text-center">
-          <div className={`mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-full ${result.percentage >= 40 ? "bg-emerald-500/15 text-emerald-500" : "bg-rose-500/15 text-rose-500"}`}>
+          <div className={`mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-full ${result.percentage >= 40 ? "bg-emerald-500/[0.15] text-emerald-500" : "bg-rose-500/[0.15] text-rose-500"}`}>
             <span className="text-2xl font-extrabold">{result.percentage}%</span>
           </div>
           <h2 className="text-2xl font-extrabold">Test Completed!</h2>

@@ -14,7 +14,7 @@ export default function StudentLogin() {
         icon={GraduationCap}
         identifierLabel="Student ID / Code"
         identifierPlaceholder="Enter your student code"
-        tone="from-accent-400 to-accent-600"
+        tone="from-[#2DD4BF] to-[#0F766E]"
         dest="/student"
       />
     </Suspense>

@@ -1,4 +1,4 @@
-# 3D Education Hub - Smart Tuition Management System
+# Bismi College - Smart Campus Management System
 
 A modern full-stack tuition management system with **Admin**, **Student**, and **Parent** portals. Built with Next.js (App Router), TypeScript, Tailwind CSS, Prisma, MongoDB, and email notifications.
 
@@ -11,7 +11,7 @@ A modern full-stack tuition management system with **Admin**, **Student**, and *
 - **Three role-based portals** with secure JWT auth (httpOnly cookies, bcrypt passwords) and protected routes.
 - **Modern UI**: dark/light mode, glassmorphism cards, 3D animated education background (floating books, graduation caps, pencils, academic particles, animated learning paths), smooth page transitions, responsive sidebar + navbar.
 - **Admin**: manage students, parents, classes, subjects; generate login/test codes; manual & bulk attendance; late tracking; daily QR attendance; online MCQ tests with timing & expiry; auto-graded results; manual marks; homework & notes; fee records + receipts; leave approvals; teacher comments; announcements; email notifications; CSV reports; settings.
-- **Student**: dashboard, attendance % & history, QR check-in/out, online tests via access code, MCQ exam with timer + instant results, **downloadable result photo card**, homework submission (PDF/image), notes, schedule, leaderboard, **AI Study Assistant**, profile.
+- **Student**: dashboard, attendance % & history, QR check-in/out, online tests via access code, MCQ exam with timer + instant results, **downloadable result photo card**, homework submission (PDF/image), notes, schedule, leaderboard, **Study Assistant**, profile.
 - **Parent**: per-child dashboard, attendance (with check-in/out), marks & progress charts, fee status + receipts, homework status, teacher comments, leave requests, schedule, email notification history, profile.
 - **Email integration** (Nodemailer): absence, low marks, new homework, fee due, upcoming test, and leave decision emails. If SMTP is not configured, emails are safely **logged** to the database and server console.
 
@@ -53,10 +53,9 @@ Seed creates demo classes, students, tests, attendance, fees, homework, and more
 
 | Role    | Identifier        | Password   |
 |---------|-------------------|------------|
-| Admin   | `admin@bismi.edu` | `admin123` |
-| Parent  | `PARENT`          | `parent123` |
-| Parent  | `PAR001`          | `parent123` |
-| Student | `STU001`–`STU005` | `student123` |
+| Admin   | `admin@bismi.edu` | set via SEED_ADMIN_PASSWORD |
+| Parent  | `PARENT`          | set via SEED_PARENT_PASSWORD |
+| Student | `STU001`–`STU005` | set via SEED_STUDENT_PASSWORD |
 
 ## Environment
 
@@ -67,7 +66,7 @@ SMTP_HOST=""                      # leave blank to log emails instead of sending
 SMTP_PORT="587"
 SMTP_USER=""
 SMTP_PASS=""
-EMAIL_FROM="3D Education Hub <no-reply@3dedu.hub>"
+EMAIL_FROM="Bismi College <no-reply@bismi.college>"
 ```
 
 ### Enabling real emails

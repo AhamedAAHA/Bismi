@@ -2,11 +2,13 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
 
-const secret = new TextEncoder().encode(
-  process.env.JWT_SECRET || "dev-secret-change-me"
-);
+const secretValue =
+  process.env.JWT_SECRET ||
+  (process.env.NODE_ENV === "production" ? null : "dev-secret-change-me");
+const secret = secretValue ? new TextEncoder().encode(secretValue) : null;
 
 async function getRole(req: NextRequest): Promise<string | null> {
+  if (!secret) return null;
   const token = req.cookies.get("edu_session")?.value;
   if (!token) return null;
   try {

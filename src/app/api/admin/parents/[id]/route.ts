@@ -37,8 +37,27 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 export async function DELETE(_: NextRequest, { params }: { params: { id: string } }) {
   const { error } = await guard("ADMIN");
   if (error) return error;
-  const parent = await prisma.parent.findUnique({ where: { id: params.id } });
+  const parent = await prisma.parent.findUnique({
+    where: { id: params.id },
+    include: { children: { select: { id: true } } },
+  });
   if (!parent) return fail("Parent not found.", 404);
-  await prisma.user.delete({ where: { id: parent.userId } });
-  return ok();
+
+  if (parent.children.length > 0) {
+    return fail("Cannot delete parent with linked students. Reassign students first.", 400);
+  }
+
+  try {
+    await prisma.$transaction(async (tx) => {
+      await tx.leaveRequest.deleteMany({ where: { parentId: parent.id } });
+      await tx.emailNotification.deleteMany({ where: { parentId: parent.id } });
+      await tx.parent.delete({ where: { id: parent.id } });
+      await tx.user.delete({ where: { id: parent.userId } });
+    });
+
+    return ok();
+  } catch (e) {
+    console.error(e);
+    return fail("Failed to delete parent. Please try again.", 500);
+  }
 }

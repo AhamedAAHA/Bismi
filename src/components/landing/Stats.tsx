@@ -1,0 +1,69 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { BookOpenCheck, Clock3, ShieldCheck, Users } from "lucide-react";
+
+function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    const duration = 1100;
+    const steps = 32;
+    const increment = to / steps;
+    let current = 0;
+    const timer = window.setInterval(() => {
+      current = Math.min(current + increment, to);
+      setCount(Math.floor(current));
+      if (current >= to) window.clearInterval(timer);
+    }, duration / steps);
+    return () => window.clearInterval(timer);
+  }, [to]);
+
+  return (
+    <span className="stat-counter">
+      {count.toLocaleString()}
+      {suffix}
+    </span>
+  );
+}
+
+const stats = [
+  { value: 3, label: "Portals", detail: "Admin · Student · Parent", icon: Users },
+  { value: 6, label: "Campus modules", detail: "One connected workflow", icon: BookOpenCheck },
+  { value: 24, suffix: "/7", label: "Secure access", detail: "Any device, any time", icon: Clock3 },
+  { value: 100, suffix: "%", label: "Role-based", detail: "Scoped, auditable records", icon: ShieldCheck },
+];
+
+export function Stats() {
+  return (
+    <div className="mt-9 grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-4">
+      {stats.map((stat, index) => (
+        <motion.div
+          key={stat.label}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.5 + index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+          className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-3.5 backdrop-blur-sm"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-2xl font-extrabold tracking-tight text-white">
+              {stat.suffix === "/7" ? (
+                <>
+                  24<span className="text-[#2DD4BF]">/7</span>
+                </>
+              ) : (
+                <CountUp to={stat.value} suffix={stat.suffix} />
+              )}
+            </p>
+            <stat.icon className="h-4 w-4 text-[#D9A441]/75" />
+          </div>
+          <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50">
+            {stat.label}
+          </p>
+          <p className="mt-1 hidden text-[11px] leading-4 text-white/[0.28] sm:block">{stat.detail}</p>
+        </motion.div>
+      ))}
+    </div>
+  );
+}

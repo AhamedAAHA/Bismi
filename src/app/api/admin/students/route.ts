@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/auth";
+import { randomPassword } from "@/lib/utils";
 import { ok, fail, guard } from "@/lib/http";
 
 export async function GET() {
@@ -23,7 +24,8 @@ export async function POST(req: NextRequest) {
     const exists = await prisma.user.findUnique({ where: { code: b.studentCode.toUpperCase() } });
     if (exists) return fail("Student code already exists.");
 
-    const password = await hashPassword(b.password || "1234");
+    const generatedPassword = b.password || randomPassword();
+    const password = await hashPassword(generatedPassword);
     const code = b.studentCode.toUpperCase();
     const user = await prisma.user.create({
       data: {
@@ -52,7 +54,10 @@ export async function POST(req: NextRequest) {
         address: b.address || null,
       },
     });
-    return ok(student);
+    return ok({
+      student,
+      temporaryPassword: !b.password ? generatedPassword : undefined,
+    });
   } catch (e) {
     console.error(e);
     return fail("Failed to create student.", 500);

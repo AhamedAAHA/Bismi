@@ -1,4 +1,4 @@
-// 3D Education Hub - Prisma schema
+// Bismi College - Prisma schema
 // Configured for MongoDB.
 
 generator client {

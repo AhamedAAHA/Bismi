@@ -10,11 +10,11 @@ export default function AdminLogin() {
       <LoginForm
         role="ADMIN"
         title="Admin Login"
-        subtitle="Sign in to manage your tuition center."
+        subtitle="Sign in to manage Bismi College."
         icon={ShieldCheck}
         identifierLabel="Email Address"
         identifierPlaceholder="Enter your email"
-        tone="from-brand-500 to-brand-600"
+        tone="from-[#F4C76A] to-[#D9A441]"
         dest="/admin"
       />
     </Suspense>

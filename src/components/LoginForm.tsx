@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { apiPost } from "@/lib/api";
 import { toast, Toaster } from "@/components/ui/Toast";
-import { Eye, EyeOff, LogIn, Loader2, LucideIcon } from "lucide-react";
-import TiltCard from "@/components/3d/TiltCard";
+import { ArrowLeft, CheckCircle2, Eye, EyeOff, LockKeyhole, LogIn, Loader2, LucideIcon, ShieldCheck } from "lucide-react";
+import Logo from "@/components/Logo";
 
 interface Props {
   role: "ADMIN" | "STUDENT" | "PARENT";
@@ -35,21 +36,25 @@ export default function LoginForm({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     setError("");
+
     if (!identifier.trim() || !password.trim()) {
       setError("Please fill in all fields.");
       return;
     }
+
     setLoading(true);
-    const res = await apiPost("/api/auth/login", { identifier, password, role });
+    const response = await apiPost("/api/auth/login", { identifier, password, role });
     setLoading(false);
-    if (!res.ok) {
-      setError(res.error || "Login failed");
-      toast.error(res.error || "Login failed");
+
+    if (!response.ok) {
+      setError(response.error || "Login failed");
+      toast.error(response.error || "Login failed");
       return;
     }
+
     toast.success("Welcome back!");
     const from = params.get("from");
     const target = from && from.startsWith(dest) ? from : dest;
@@ -57,63 +62,116 @@ export default function LoginForm({
   }
 
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-5xl">
       <Toaster />
-      <TiltCard className="glass-strong card p-7 fade-up">
-        <div className={`mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${tone} text-white shadow-glow`}>
-          <Icon className="h-7 w-7" />
-        </div>
-        <h1 className="text-2xl font-extrabold">{title}</h1>
-        <p className="mt-1 text-sm text-muted">{subtitle}</p>
 
-        <form onSubmit={submit} className="mt-6 space-y-4">
-          <div>
-            <label className="label">{identifierLabel}</label>
-            <input
-              className="input"
-              placeholder={identifierPlaceholder}
-              value={identifier}
-              onChange={(e) => setIdentifier(e.target.value)}
-              autoComplete="off"
-            />
-          </div>
-          <div>
-            <label className="label">Password / PIN</label>
-            <div className="relative">
-              <input
-                className="input pr-11"
-                type={show ? "text" : "password"}
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="current-password"
-              />
-              <button
-                type="button"
-                onClick={() => setShow(!show)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-brand-500"
-              >
-                {show ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-              </button>
+      <div className="grid overflow-hidden rounded-3xl border border-white/[0.09] bg-[#07101f]/[0.78] shadow-[0_40px_120px_-50px_rgba(0,0,0,0.9)] backdrop-blur-2xl lg:grid-cols-[0.92fr_1.08fr]">
+        <div className="relative hidden overflow-hidden border-r border-white/[0.07] p-9 lg:flex lg:flex-col lg:justify-between">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(500px_400px_at_20%_0%,rgba(217,164,65,0.12),transparent_65%),radial-gradient(450px_350px_at_90%_100%,rgba(45,212,191,0.08),transparent_65%)]" />
+          <div className="relative">
+            <Logo size="lg" />
+            <div className={`mt-12 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br ${tone} text-[#08111f] shadow-lg`}>
+              <Icon className="h-7 w-7" />
             </div>
+            <h2 className="mt-6 font-sora text-3xl font-bold leading-[1.1] tracking-[-0.04em] text-white">
+              One campus.
+              <br />
+              Every role connected.
+            </h2>
+            <p className="mt-4 max-w-sm text-sm leading-6 text-white/[0.48]">
+              Sign in to access the right workspace for your role, with your data scoped and protected.
+            </p>
           </div>
 
-          {error && (
-            <p className="rounded-lg bg-rose-500/10 px-3 py-2 text-sm text-rose-500">
-              {error}
-            </p>
-          )}
+          <div className="relative mt-10 grid gap-3">
+            {[
+              "Role-based, scoped access",
+              "Secure session handling",
+              "Audit-friendly campus records",
+            ].map((item) => (
+              <div key={item} className="flex items-center gap-2.5 text-sm text-white/[0.58]">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2DD4BF]" />
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
 
-          <button type="submit" className="btn btn-primary w-full" disabled={loading}>
-            {loading ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <LogIn className="h-4 w-4" />
+        <div className="p-6 sm:p-9 lg:p-10">
+          <Link
+            href="/login"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/[0.35] transition hover:text-white/70"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            All portals
+          </Link>
+
+          <div className="mt-7">
+            <div className="flex items-center gap-2 text-[#2DD4BF]">
+              <ShieldCheck className="h-4 w-4" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.22em]">Secure sign in</span>
+            </div>
+            <h1 className="mt-3 font-sora text-3xl font-bold tracking-[-0.04em] text-white">{title}</h1>
+            <p className="mt-2 text-sm leading-6 text-white/[0.45]">{subtitle}</p>
+          </div>
+
+          <form onSubmit={submit} className="mt-7 space-y-4">
+            <div>
+              <label className="label text-white/[0.65]" htmlFor="identifier">{identifierLabel}</label>
+              <input
+                id="identifier"
+                className="input border-white/10 bg-white/[0.04] text-white placeholder:text-white/20"
+                placeholder={identifierPlaceholder}
+                value={identifier}
+                onChange={(event) => setIdentifier(event.target.value)}
+                autoComplete="username"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="label text-white/[0.65]" htmlFor="password">Password / PIN</label>
+              <div className="relative">
+                <LockKeyhole className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/25" />
+                <input
+                  id="password"
+                  className="input border-white/10 bg-white/[0.04] !pl-10 !pr-11 text-white placeholder:text-white/20"
+                  type={show ? "text" : "password"}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  autoComplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShow((visible) => !visible)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 transition hover:text-[#2DD4BF]"
+                  aria-label={show ? "Hide password" : "Show password"}
+                >
+                  {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+            </div>
+
+            {error && (
+              <p className="rounded-xl border border-rose-400/[0.15] bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-300">
+                {error}
+              </p>
             )}
-            {loading ? "Signing in..." : "Sign in"}
-          </button>
-        </form>
-      </TiltCard>
+
+            <button type="submit" className="btn btn-primary w-full" disabled={loading}>
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <LogIn className="h-4 w-4" />}
+              {loading ? "Signing in..." : "Sign in"}
+            </button>
+          </form>
+
+          <p className="mt-5 flex items-center gap-2 text-[11px] leading-5 text-white/[0.28]">
+            <LockKeyhole className="h-3.5 w-3.5 shrink-0" />
+            Your session is protected. Never share your portal password.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

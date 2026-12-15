@@ -3,9 +3,14 @@ import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
 
 const COOKIE_NAME = "edu_session";
-const secret = new TextEncoder().encode(
-  process.env.JWT_SECRET || "dev-secret-change-me"
-);
+const SESSION_VERSION = process.env.SESSION_VERSION || "1";
+
+function getSecret(): Uint8Array {
+  if (!process.env.JWT_SECRET) {
+    throw new Error("JWT_SECRET is required");
+  }
+  return new TextEncoder().encode(process.env.JWT_SECRET);
+}
 
 export type Role = "ADMIN" | "STUDENT" | "PARENT";
 
@@ -15,6 +20,7 @@ export interface SessionPayload {
   name: string;
   // profile id (studentId or parentId) when relevant
   pid?: string;
+  sv?: string;
   [key: string]: unknown;
 }
 
@@ -30,19 +36,25 @@ export async function verifyPassword(
 }
 
 export async function createToken(payload: SessionPayload): Promise<string> {
-  return new SignJWT(payload)
+  return new SignJWT({ ...payload, sv: SESSION_VERSION })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
-    .sign(secret);
+    .sign(getSecret());
+}
+
+export function sessionVersion(): string {
+  return SESSION_VERSION;
 }
 
 export async function verifyToken(
   token: string
 ): Promise<SessionPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, secret);
-    return payload as unknown as SessionPayload;
+    const { payload } = await jwtVerify(token, getSecret());
+    const session = payload as unknown as SessionPayload;
+    if (session.sv !== SESSION_VERSION) return null;
+    return session;
   } catch {
     return null;
   }

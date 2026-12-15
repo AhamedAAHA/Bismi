@@ -12,7 +12,6 @@ import {
   Trophy,
   BookOpen,
   Megaphone,
-  Brain,
   FileText,
   QrCode,
 } from "lucide-react";
@@ -67,7 +66,7 @@ export default function StudentDashboard() {
             <SectionTitle title="Quick Actions" />
             <div className="grid grid-cols-2 gap-2">
               <Quick href="/student/tests" icon={FileText} label="Take Test" />
-              <Quick href="/student/assistant" icon={Brain} label="AI Help" />
+              <Quick href="/student/assistant" icon={BookOpen} label="Study Help" />
               <Quick href="/student/attendance" icon={QrCode} label="Check-in" />
               <Quick href="/student/leaderboard" icon={Trophy} label="Ranking" />
             </div>

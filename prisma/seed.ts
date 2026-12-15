@@ -3,6 +3,17 @@ import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
+const DATABASE_URL = process.env.DATABASE_URL || "";
+if (
+  DATABASE_URL &&
+  (DATABASE_URL.includes("mongodb+srv") || DATABASE_URL.includes("atlas")) &&
+  !process.env.ALLOW_SEED_ATLAS
+) {
+  throw new Error(
+    "Refusing to seed an Atlas/production DATABASE_URL. Use a local MongoDB URL, or set ALLOW_SEED_ATLAS=true to override."
+  );
+}
+
 function daysAgo(n: number): string {
   const d = new Date();
   d.setDate(d.getDate() - n);
@@ -41,7 +52,7 @@ async function clearDatabase() {
 }
 
 async function main() {
-  console.log("Seeding Bismi Education OS demo data...");
+  console.log("Seeding Bismi College demo data...");
 
   await clearDatabase();
 
@@ -61,7 +72,7 @@ async function main() {
   // ---- Settings ----
   await prisma.setting.createMany({
     data: [
-      { key: "centerName", value: "Bismi Education OS" },
+      { key: "centerName", value: "Bismi College" },
       { key: "lateThreshold", value: "09:15" },
       { key: "academicYear", value: "2026-2027" },
       { key: "address", value: "12 Knowledge Park, Chennai, Tamil Nadu 600028" },
@@ -672,7 +683,7 @@ async function main() {
       },
       {
         title: "Holiday Notice — Tamil New Year",
-        body: "The centre will remain closed on 14 April 2026 for Tamil New Year. Regular classes resume on 15 April.",
+        body: "The college will remain closed on 14 April 2026 for Tamil New Year. Regular classes resume on 15 April.",
         audience: "ALL",
       },
     ],

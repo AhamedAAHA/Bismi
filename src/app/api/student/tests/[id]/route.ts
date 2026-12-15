@@ -14,7 +14,12 @@ export async function GET(_: NextRequest, { params }: { params: { id: string } }
   });
   if (!test || !test.published) return fail("Test not found.", 404);
 
-  if (test.classId && student.classId && test.classId !== student.classId) {
+  const now = new Date();
+  if (now < test.startTime || now > test.endTime) {
+    return fail("This test is not open right now.");
+  }
+
+  if (test.classId && (!student.classId || test.classId !== student.classId)) {
     return fail("This test is not assigned to your class.");
   }
 

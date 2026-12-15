@@ -55,7 +55,7 @@ export const studentNav: NavItem[] = [
   { href: "/student/notes", label: "Notes", icon: StickyNote },
   { href: "/student/schedule", label: "Schedule", icon: CalendarDays },
   { href: "/student/leaderboard", label: "Leaderboard", icon: Trophy },
-  { href: "/student/assistant", label: "AI Study Assistant", icon: Brain },
+  { href: "/student/assistant", label: "Study Assistant", icon: BookOpen },
   { href: "/student/profile", label: "Profile", icon: User },
 ];
 

@@ -38,7 +38,7 @@ export default function AdminDashboard() {
     <div>
       <PageHeader
         title="Admin Dashboard"
-        subtitle="Overview of your tuition center at a glance."
+        subtitle="Overview of Bismi College at a glance."
       />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">

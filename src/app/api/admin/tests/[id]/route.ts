@@ -38,6 +38,20 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 export async function DELETE(_: NextRequest, { params }: { params: { id: string } }) {
   const { error } = await guard("ADMIN");
   if (error) return error;
-  await prisma.test.delete({ where: { id: params.id } });
-  return ok();
+
+  const test = await prisma.test.findUnique({ where: { id: params.id } });
+  if (!test) return fail("Test not found.", 404);
+
+  try {
+    await prisma.$transaction(async (tx) => {
+      await tx.result.deleteMany({ where: { testId: test.id } });
+      await tx.testAttempt.deleteMany({ where: { testId: test.id } });
+      await tx.question.deleteMany({ where: { testId: test.id } });
+      await tx.test.delete({ where: { id: test.id } });
+    });
+    return ok();
+  } catch (e) {
+    console.error(e);
+    return fail("Failed to delete test. Please try again.", 500);
+  }
 }

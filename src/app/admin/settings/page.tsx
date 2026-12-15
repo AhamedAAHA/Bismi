@@ -55,12 +55,12 @@ export default function SettingsPage() {
 
   return (
     <div>
-      <PageHeader title="Settings" subtitle="Center configuration, announcements & teacher comments." />
+      <PageHeader title="Settings" subtitle="Campus configuration, announcements & teacher comments." />
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
-          <SectionTitle title="Center Settings" />
+          <SectionTitle title="Campus Settings" />
           <div className="space-y-4">
-            <Field label="Center Name"><input className="input" value={form.centerName || ""} onChange={(e) => setForm({ ...form, centerName: e.target.value })} /></Field>
+            <Field label="Campus Name"><input className="input" value={form.centerName || ""} onChange={(e) => setForm({ ...form, centerName: e.target.value })} /></Field>
             <Field label="Academic Year"><input className="input" value={form.academicYear || ""} onChange={(e) => setForm({ ...form, academicYear: e.target.value })} /></Field>
             <Field label="Late Threshold (time after which = Late)"><input type="time" className="input" value={form.lateThreshold || ""} onChange={(e) => setForm({ ...form, lateThreshold: e.target.value })} /></Field>
             <button className="btn btn-primary" onClick={saveSettings} disabled={saving}><Save className="h-4 w-4" /> Save Settings</button>
@@ -72,13 +72,13 @@ export default function SettingsPage() {
           <div className="space-y-3">
             <input className="input" placeholder="Title" value={ann.title || ""} onChange={(e) => setAnn({ ...ann, title: e.target.value })} />
             <textarea className="textarea" rows={2} placeholder="Message" value={ann.body || ""} onChange={(e) => setAnn({ ...ann, body: e.target.value })} />
-            <div className="flex gap-2">
-              <select className="select" value={ann.audience} onChange={(e) => setAnn({ ...ann, audience: e.target.value })}>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <select className="select min-w-0 flex-1" value={ann.audience} onChange={(e) => setAnn({ ...ann, audience: e.target.value })}>
                 <option value="ALL">Everyone</option>
                 <option value="STUDENT">Students</option>
                 <option value="PARENT">Parents</option>
               </select>
-              <button className="btn btn-primary" onClick={addAnn}><Plus className="h-4 w-4" /> Post</button>
+              <button className="btn btn-primary w-full shrink-0 sm:w-auto" onClick={addAnn}><Plus className="h-4 w-4" /> Post</button>
             </div>
           </div>
           <div className="mt-4 space-y-2">

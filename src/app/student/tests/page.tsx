@@ -38,7 +38,7 @@ export default function StudentTests() {
         <div className="flex flex-wrap gap-2">
           <div className="relative flex-1 min-w-[200px]">
             <KeyRound className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-            <input className="input pl-9 uppercase" placeholder="ACCESS CODE" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} />
+            <input className="input !pl-9 uppercase" placeholder="ACCESS CODE" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} />
           </div>
           <button className="btn btn-primary" onClick={() => enter()} disabled={busy}><Play className="h-4 w-4" /> {busy ? "Checking..." : "Start Test"}</button>
         </div>

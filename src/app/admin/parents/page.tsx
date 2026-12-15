@@ -9,7 +9,7 @@ import { Loading, ErrorState, EmptyState } from "@/components/ui/States";
 import Modal from "@/components/ui/Modal";
 import Field from "@/components/ui/Field";
 import { toast } from "@/components/ui/Toast";
-import { randomCode } from "@/lib/utils";
+import { randomCode, randomPassword } from "@/lib/utils";
 import { Plus, Pencil, Trash2, UserCog, KeyRound } from "lucide-react";
 
 export default function ParentsPage() {
@@ -21,7 +21,7 @@ export default function ParentsPage() {
 
   function openCreate() {
     setEditing(null);
-    setForm({ parentCode: randomCode("PAR", 3), password: "1234" });
+    setForm({ parentCode: randomCode("PAR", 3), password: randomPassword() });
     setOpen(true);
   }
   function openEdit(p: any) {
@@ -107,7 +107,18 @@ export default function ParentsPage() {
           <Field label="Email (for notifications)"><input className="input" value={form.email || ""} onChange={(e) => setForm({ ...form, email: e.target.value })} /></Field>
           <Field label="Phone"><input className="input" value={form.phone || ""} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></Field>
           <Field label="Occupation"><input className="input" value={form.occupation || ""} onChange={(e) => setForm({ ...form, occupation: e.target.value })} /></Field>
-          <Field label={editing ? "Reset Password (optional)" : "Password / PIN"}><input className="input" value={form.password || ""} placeholder={editing ? "Leave blank to keep" : "1234"} onChange={(e) => setForm({ ...form, password: e.target.value })} /></Field>
+          <Field label={editing ? "Reset Password (optional)" : "Password"}>
+            <div className="flex gap-2">
+              <input className="input" value={form.password || ""} placeholder={editing ? "Leave blank to keep" : "Auto-generated"} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => setForm({ ...form, password: randomPassword() })}
+              >
+                <KeyRound className="h-4 w-4" />
+              </button>
+            </div>
+          </Field>
           <Field label="Address" full><input className="input" value={form.address || ""} onChange={(e) => setForm({ ...form, address: e.target.value })} /></Field>
         </div>
       </Modal>

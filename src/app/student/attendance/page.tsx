@@ -21,7 +21,7 @@ export default function StudentAttendance() {
   const [scanSuccess, setScanSuccess] = useState(false);
 
   async function checkIn() {
-    if (!code.trim()) return toast.error("Enter the QR code shown by your tuition center.");
+    if (!code.trim()) return toast.error("Enter the QR code shown by Bismi College.");
     setBusy(true);
     const res = await apiPost("/api/student/qr", { code });
     setBusy(false);
@@ -67,7 +67,7 @@ export default function StudentAttendance() {
         <div className="flex flex-wrap gap-2">
           <div className="relative flex-1 min-w-[200px]">
             <QrCode className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-            <input className="input pl-9" placeholder="Enter QR code" value={code} onChange={(e) => setCode(e.target.value)} />
+            <input className="input !pl-9" placeholder="Enter QR code" value={code} onChange={(e) => setCode(e.target.value)} />
           </div>
           <button className="btn btn-primary" onClick={checkIn} disabled={busy}>{busy ? "Processing..." : "Mark Attendance"}</button>
         </div>
