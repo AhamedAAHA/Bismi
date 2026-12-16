@@ -4,16 +4,31 @@
 
 :root {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --bg: #eaf1fb;
-  --bg-soft: rgba(255, 255, 255, 0.74);
-  --text: #172033;
-  --muted: #65738b;
-  --border: rgba(119, 137, 166, 0.24);
-  --glass-edge: rgba(255, 255, 255, 0.72);
-  --glass-shadow: rgba(36, 58, 110, 0.18);
-  --panel: rgba(255, 255, 255, 0.62);
-  --panel-strong: rgba(255, 255, 255, 0.76);
-  --scanline: rgba(53, 99, 255, 0.08);
+  --bg: #f8fafc;
+  --bg-soft: rgba(255, 255, 255, 0.82);
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: rgba(148, 163, 184, 0.28);
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  --glass-shadow: rgba(15, 23, 42, 0.08);
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel-strong: rgba(255, 255, 255, 0.88);
+  --scanline: rgba(53, 99, 255, 0.05);
+  --glow-purple: rgba(191, 96, 255, 0.12);
+}
+
+.light {
+  --bg: #f8fafc;
+  --bg-soft: rgba(255, 255, 255, 0.82);
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: rgba(148, 163, 184, 0.28);
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  --glass-shadow: rgba(15, 23, 42, 0.08);
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel-strong: rgba(255, 255, 255, 0.88);
+  --scanline: rgba(53, 99, 255, 0.05);
+  --glow-purple: rgba(191, 96, 255, 0.12);
 }
 
 .dark {
@@ -35,6 +50,11 @@
     0 24px 54px -26px var(--glass-shadow),
     0 0 40px -20px var(--glow-purple);
 }
+.light .glass {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 20px 46px -24px var(--glass-shadow);
+}
 
 * {
   box-sizing: border-box;
@@ -50,10 +70,7 @@ html,
 body {
   padding: 0;
   margin: 0;
-  background:
-    radial-gradient(1000px 580px at 78% -10%, rgba(79, 70, 229, 0.22), transparent 62%),
-    radial-gradient(720px 420px at 12% 14%, rgba(34, 211, 238, 0.12), transparent 62%),
-    linear-gradient(125deg, #06111e 0%, #050814 46%, #0b0a1c 100%);
+  background: var(--bg);
   color: var(--text);
 }
 
@@ -64,6 +81,24 @@ body {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   text-rendering: geometricPrecision;
   font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.dark body {
+  background:
+    radial-gradient(1000px 580px at 78% -10%, rgba(79, 70, 229, 0.22), transparent 62%),
+    radial-gradient(720px 420px at 12% 14%, rgba(34, 211, 238, 0.12), transparent 62%),
+    linear-gradient(125deg, #06111e 0%, #050814 46%, #0b0a1c 100%);
+}
+
+.light body {
+  background:
+    radial-gradient(1000px 580px at 78% -10%, rgba(79, 70, 229, 0.08), transparent 62%),
+    radial-gradient(720px 420px at 12% 14%, rgba(34, 211, 238, 0.04), transparent 62%),
+    linear-gradient(125deg, #f1f5f9 0%, #e2e8f0 46%, #f8fafc 100%);
+}
+
+html[data-ui="classic"] body {
+  background: linear-gradient(180deg, #f7f9fb 0%, #eef2f6 100%);
 }
 
 h1,
@@ -99,6 +134,20 @@ body::after {
     radial-gradient(520px 360px at 16% 74%, rgba(34, 211, 238, 0.05), transparent 68%),
     linear-gradient(180deg, transparent 0%, rgba(3, 8, 19, 0.28) 100%);
   animation: ambientDrift 18s ease-in-out infinite;
+}
+
+.dark body::after {
+  background:
+    radial-gradient(760px 420px at 78% 18%, rgba(47, 143, 255, 0.07), transparent 66%),
+    radial-gradient(520px 360px at 16% 74%, rgba(34, 211, 238, 0.05), transparent 68%),
+    linear-gradient(180deg, transparent 0%, rgba(3, 8, 19, 0.28) 100%);
+}
+
+.light body::after {
+  background:
+    radial-gradient(760px 420px at 78% 18%, rgba(79, 70, 229, 0.06), transparent 66%),
+    radial-gradient(520px 360px at 16% 74%, rgba(34, 211, 238, 0.03), transparent 68%),
+    linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.06) 100%);
 }
 
 .app-content {
@@ -174,6 +223,10 @@ body::after {
   border-radius: 8px;
 }
 
+.light ::-webkit-scrollbar-thumb {
+  background: rgba(99, 110, 130, 0.45);
+}
+
 /* ---------- Glassmorphism ---------- */
 .glass {
   position: relative;
@@ -213,6 +266,13 @@ body::after {
 .dark .glass-strong {
   background:
     linear-gradient(145deg, rgba(41, 67, 112, 0.34), rgba(8, 14, 30, 0.62)),
+    var(--panel-strong);
+  border: 1px solid var(--glass-edge);
+}
+
+.light .glass-strong {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(241, 245, 249, 0.7)),
     var(--panel-strong);
   border: 1px solid var(--glass-edge);
 }
@@ -396,6 +456,34 @@ table.data tbody tr:hover {
 
 .dashboard-main table.data tbody tr:hover {
   background: rgba(255, 255, 255, 0.1);
+}
+
+.light .dashboard-main .glass,
+.light .dashboard-main .glass-strong {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 40px rgba(15, 23, 42, 0.04);
+}
+
+.light .dashboard-main .card:hover {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.light .dashboard-main table.data th,
+.light .dashboard-main table.data td {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.light .dashboard-main table.data tbody tr {
+  background: transparent;
+}
+
+.light .dashboard-main table.data tbody tr:hover {
+  background: rgba(15, 23, 42, 0.04);
 }
 
 /* ---------- Three.js canvas layers ---------- */

@@ -44,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className="bg-[#040914]">
+    <html lang="en" suppressHydrationWarning className="bg-[var(--bg)] dark:bg-[#040914] light:bg-[#f8fafc]">
       <body className={`${inter.variable} ${sora.variable} font-sans`}>
         <ThemeProvider>
           <div className="app-content">{children}</div>

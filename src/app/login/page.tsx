@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, GraduationCap, ShieldCheck, Users } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const portals = [
   {
@@ -31,18 +32,21 @@ const portals = [
 export default function LoginSelection() {
   return (
     <div className="w-full max-w-5xl">
-      <div className="mx-auto max-w-2xl text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#2DD4BF]/20 bg-[#2DD4BF]/[0.05] px-4 py-2">
-          <span className="live-dot" />
-          <span className="type-caption text-[#2DD4BF]/80">Bismi College · Campus Portal</span>
-        </span>
-        <h1 className="mt-6 font-sora text-4xl font-bold tracking-[-0.045em] text-white sm:text-5xl">
-          Choose your workspace.
-        </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-white/50">
-          Sign in to the portal that matches your role. Every workspace is scoped to keep campus
-          records private and secure.
-        </p>
+      <div className="flex justify-between items-end mb-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#2DD4BF]/20 bg-[#2DD4BF]/[0.05] px-4 py-2">
+            <span className="live-dot" />
+            <span className="type-caption text-[#2DD4BF]/80">Bismi College · Campus Portal</span>
+          </span>
+          <h1 className="mt-6 font-sora text-4xl font-bold tracking-[-0.045em] text-white sm:text-5xl">
+            Choose your workspace.
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-white/50">
+            Sign in to the portal that matches your role. Every workspace is scoped to keep campus
+            records private and secure.
+          </p>
+        </div>
+        <ThemeToggle className="hidden sm:flex" />
       </div>
 
       <div className="mt-10 grid gap-3 sm:grid-cols-3">

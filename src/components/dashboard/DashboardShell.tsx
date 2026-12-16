@@ -7,6 +7,7 @@ import { adminNav, studentNav, parentNav } from "./nav";
 import Logo from "@/components/Logo";
 import OrbitalScene from "@/components/3d/OrbitalScene";
 import { Toaster, toast } from "@/components/ui/Toast";
+import ThemeToggle from "@/components/ThemeToggle";
 import { cn, initials } from "@/lib/utils";
 import { apiPost } from "@/lib/api";
 import { Menu, X, LogOut, ChevronRight, BookOpen, Send, Sparkles } from "lucide-react";
@@ -84,12 +85,12 @@ export default function DashboardShell({
 
   const SidebarContent = (
     <div className="flex h-full flex-col">
-      <div className="border-b border-white/[0.06] px-5 py-5">
+      <div className="border-b border-[var(--border)] px-5 py-5">
         <Link href={nav[0].href} onClick={() => setOpen(false)}>
           <Logo size="md" />
         </Link>
       </div>
-      <div className="mx-3 mb-3 rounded-2xl border border-[var(--border)] bg-white/[0.03] px-3 py-2">
+      <div className="mx-3 mb-3 rounded-2xl border border-[var(--border)] bg-white/[0.03] dark:bg-white/[0.03] light:bg-[#f1f5f9]/[0.6] px-3 py-2">
         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
           {roleLabel} Window
         </p>
@@ -106,8 +107,8 @@ export default function DashboardShell({
               className={cn(
                 "flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold transition",
                 active
-                  ? "bg-white/[0.08] text-accent-400 shadow-[inset_0_0_0_1px_rgba(103,232,249,0.26),0_18px_36px_-28px_rgba(103,232,249,0.9)]"
-                  : "text-muted hover:bg-white/[0.05] hover:text-[var(--text)]"
+                  ? "bg-white/[0.08] dark:bg-white/[0.08] light:bg-[#f1f5f9] text-accent-400 shadow-[inset_0_0_0_1px_rgba(103,232,249,0.26),0_18px_36px_-28px_rgba(103,232,249,0.9)]"
+                  : "text-muted hover:bg-white/[0.05] dark:hover:bg-white/[0.05] light:hover:bg-[#f1f5f9]/[0.4] hover:text-[var(--text)]"
               )}
             >
               <item.icon className="h-4.5 w-4.5 shrink-0" style={{ width: 18, height: 18 }} />
@@ -146,7 +147,7 @@ export default function DashboardShell({
       <Toaster />
 
       {/* Desktop sidebar */}
-      <aside className="!fixed left-0 top-0 z-40 hidden h-screen w-[280px] border-r border-white/[0.08] bg-[#06101f]/95 backdrop-blur-2xl lg:block">
+      <aside className="!fixed left-0 top-0 z-40 hidden h-screen w-[280px] border-r border-[var(--border)] bg-[#06101f]/95 dark:bg-[#06101f]/95 light:bg-[#ffffff]/[0.92] backdrop-blur-2xl lg:block">
         {SidebarContent}
       </aside>
 
@@ -166,7 +167,7 @@ export default function DashboardShell({
               animate={{ x: 0 }}
               exit={{ x: -300 }}
               transition={{ type: "tween", duration: 0.25 }}
-              className="!fixed left-0 top-0 z-50 h-screen w-[280px] max-w-[86vw] border-r border-white/[0.08] bg-[#06101f]/[0.98] backdrop-blur-2xl lg:hidden"
+              className="!fixed left-0 top-0 z-50 h-screen w-[280px] max-w-[86vw] border-r border-[var(--border)] bg-[#06101f]/[0.98] dark:bg-[#06101f]/[0.98] light:bg-[#ffffff]/[0.98] backdrop-blur-2xl lg:hidden"
             >
               <button
                 onClick={() => setOpen(false)}
@@ -197,7 +198,7 @@ export default function DashboardShell({
                 animate={{ x: 0, opacity: 1 }}
                 exit={{ x: 420, opacity: 0.7 }}
                 transition={{ type: "tween", duration: 0.25 }}
-                className="fixed bottom-0 right-0 z-[60] flex h-[82vh] w-full flex-col rounded-t-2xl border border-white/10 bg-[#071120]/95 shadow-[0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-2xl sm:bottom-4 sm:right-4 sm:h-[min(720px,calc(100vh-2rem))] sm:w-[430px] sm:rounded-3xl sm:border"
+                className="fixed bottom-0 right-0 z-[60] flex h-[82vh] w-full flex-col rounded-t-2xl border border-white/10 dark:border-white/10 light:border-[var(--border)] bg-[#071120]/95 dark:bg-[#071120]/95 light:bg-[#ffffff]/[0.95] shadow-[0_0_60px_rgba(0,0,0,0.5)] backdrop-blur-2xl sm:bottom-4 sm:right-4 sm:h-[min(720px,calc(100vh-2rem))] sm:w-[430px] sm:rounded-3xl sm:border"
               >
                 <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
                   <div className="min-w-0">
@@ -262,7 +263,7 @@ export default function DashboardShell({
       {/* Main */}
       <div className="dashboard-main min-h-screen w-full lg:ml-[280px] lg:w-[calc(100%-280px)]">
         {/* Navbar */}
-        <header className="sticky top-0 z-30 w-full border-b border-white/[0.08] bg-[#050A14]/[0.78] px-4 py-3 backdrop-blur-2xl sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 w-full border-b border-[var(--border)] bg-[#050A14]/[0.78] dark:bg-[#050A14]/[0.78] light:bg-[#f8fafc]/[0.86] px-4 py-3 backdrop-blur-2xl sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
               <button
@@ -288,12 +289,13 @@ export default function DashboardShell({
                   <p className="text-[11px] text-muted">{roleLabel}</p>
                 </div>
               </div>
+              <ThemeToggle className="hidden sm:flex" />
             </div>
           </div>
         </header>
 
         {/* Page content */}
-        <main className="mx-auto w-full max-w-[1600px] px-4 pb-16 pt-6 sm:px-6 sm:pt-7 lg:px-8">
+        <main className="mx-auto w-full max-w-full px-4 pb-16 pt-6 sm:px-6 sm:pt-7 lg:px-8">
           <motion.div
             key={pathname}
             initial={{ opacity: 0, y: 8 }}

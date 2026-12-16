@@ -30,7 +30,7 @@ export function Hero() {
       <Ticker />
 
       <div className="site-container relative z-10">
-        <div className="grid min-h-[calc(100svh-10rem)] items-center gap-10 py-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(440px,0.98fr)] lg:gap-8 lg:py-16">
+        <div className="grid min-h-screen items-center gap-10 py-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(440px,0.98fr)] lg:gap-8 lg:py-16">
           <div className="max-w-2xl">
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
