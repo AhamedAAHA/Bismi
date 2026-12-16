@@ -12,10 +12,10 @@ export default function NotFound() {
           <Compass className="h-7 w-7" />
         </div>
         <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.3em] text-[#2DD4BF]">404 · Page not found</p>
-        <h1 className="mt-3 font-sora text-4xl font-bold tracking-[-0.045em] text-white sm:text-5xl">
+        <h1 className="mt-3 font-sora text-4xl font-bold tracking-[-0.045em] text-[var(--heading)] sm:text-5xl">
           This page isn’t on the campus map.
         </h1>
-        <p className="mt-4 max-w-md text-sm leading-6 text-white/[0.45]">
+        <p className="mt-4 max-w-md text-sm leading-6 text-[var(--muted)]">
           The link may be outdated or the page may have moved. Return to the campus home or open your portal.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">

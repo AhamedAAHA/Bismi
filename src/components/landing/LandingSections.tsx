@@ -45,7 +45,7 @@ function SectionHeading({
       <p className="section-kicker">{kicker}</p>
       <h2 className="section-title mt-4">{title}</h2>
       {copy && (
-        <p className={`mt-5 max-w-2xl text-base leading-7 text-white/[0.48] sm:text-lg sm:leading-8 ${align === "center" ? "mx-auto" : ""}`}>
+        <p className={`mt-5 max-w-2xl text-base leading-7 text-[var(--muted)] sm:text-lg sm:leading-8 ${align === "center" ? "mx-auto" : ""}`}>
           {copy}
         </p>
       )}
@@ -78,19 +78,19 @@ function FeatureCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#D9A441]/25 hover:bg-white/[0.04]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#D9A441]/25 hover:bg-[var(--surface-2)]"
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 transition group-hover:opacity-100" />
       <div className="flex items-start justify-between gap-4">
         <span className={`grid h-11 w-11 place-items-center rounded-xl border ${accentMap[accent]}`}>
           <Icon className="h-5 w-5" />
         </span>
-        <span className="font-sora text-xs font-semibold tabular-nums text-white/20">
+        <span className="font-sora text-xs font-semibold tabular-nums text-[var(--faint)]">
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>
-      <h3 className="mt-6 text-lg font-bold leading-snug text-white">{title}</h3>
-      <p className="mt-2.5 text-sm leading-6 text-white/[0.48]">{body}</p>
+      <h3 className="mt-6 text-lg font-bold leading-snug text-[var(--heading)]">{title}</h3>
+      <p className="mt-2.5 text-sm leading-6 text-[var(--muted)]">{body}</p>
     </motion.div>
   );
 }
@@ -190,7 +190,7 @@ const portals = [
 export function LandingSections() {
   return (
     <>
-      <section id="platform" className="section-shell border-t border-white/[0.06] bg-[#050814]">
+      <section id="platform" className="section-shell border-t border-[var(--border)] bg-[var(--section-bg)]">
         <div className="site-container">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <SectionHeading
@@ -205,7 +205,7 @@ export function LandingSections() {
             />
             <Link
               href="/login"
-              className="btn shrink-0 border border-white/10 bg-white/[0.03] text-white/75 hover:border-[#D9A441]/30 hover:text-white"
+              className="btn shrink-0 border border-[var(--border)] bg-[var(--surface-2)] text-[var(--heading)] hover:border-[#D9A441]/30 hover:text-[var(--heading)]"
             >
               Open the portal <ArrowUpRight className="h-4 w-4" />
             </Link>
@@ -219,7 +219,7 @@ export function LandingSections() {
         </div>
       </section>
 
-      <section id="programs" className="section-shell border-t border-white/[0.06] bg-[#040812]">
+      <section id="programs" className="section-shell border-t border-[var(--border)] bg-[var(--section-bg-alt)]">
         <div className="site-container grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading
@@ -236,7 +236,7 @@ export function LandingSections() {
               {["Attendance", "Assessments", "Fees", "Communication"].map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-white/[0.08] bg-white/[0.025] px-3 py-1.5 text-xs font-medium text-white/50"
+                  className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-xs font-medium text-[var(--muted)]"
                 >
                   {item}
                 </span>
@@ -254,14 +254,14 @@ export function LandingSections() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.5, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative flex gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 pl-14 transition hover:border-[#D9A441]/25 hover:bg-white/[0.04] sm:gap-5 sm:pl-16"
+                  className="relative flex gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-5 pl-14 transition hover:border-[#D9A441]/25 hover:bg-[var(--surface-2)] sm:gap-5 sm:pl-16"
                 >
-                  <span className="absolute left-3 top-5 grid h-8 w-8 place-items-center rounded-full border border-[#D9A441]/30 bg-[#0A1424] text-[11px] font-bold tabular-nums text-[#F4C76A] shadow-[0_0_0_5px_#040812] sm:left-3.5">
+                  <span className="absolute left-3 top-5 grid h-8 w-8 place-items-center rounded-full border border-[#D9A441]/30 bg-[var(--surface-3)] text-[11px] font-bold tabular-nums text-[#F4C76A] shadow-[0_0_0_5px_rgba(15,23,42,0.10)] sm:left-3.5">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <h3 className="text-base font-bold text-white">{step.title}</h3>
-                    <p className="mt-1.5 text-sm leading-6 text-white/[0.45]">{step.body}</p>
+                    <h3 className="text-base font-bold text-[var(--heading)]">{step.title}</h3>
+                    <p className="mt-1.5 text-sm leading-6 text-[var(--muted)]">{step.body}</p>
                   </div>
                 </motion.div>
               ))}
@@ -270,7 +270,7 @@ export function LandingSections() {
         </div>
       </section>
 
-      <section id="services" className="section-shell border-t border-white/[0.06] bg-[#050814]">
+      <section id="services" className="section-shell border-t border-[var(--border)] bg-[var(--section-bg)]">
         <div className="site-container">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
@@ -298,23 +298,23 @@ export function LandingSections() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ delay: (index % 3) * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="group rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#2DD4BF]/25 hover:bg-white/[0.04]"
+                className="group rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#2DD4BF]/25 hover:bg-[var(--surface-2)]"
               >
                 <div className="flex items-center justify-between">
-                  <span className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-[#2DD4BF]">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-[#2DD4BF]">
                     <service.icon className="h-5 w-5" />
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-white/[0.15] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#D9A441]" />
+                  <ArrowUpRight className="h-4 w-4 text-[var(--heading)] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#D9A441]" />
                 </div>
-                <h3 className="mt-5 text-lg font-bold text-white">{service.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-white/[0.45]">{service.desc}</p>
+                <h3 className="mt-5 text-lg font-bold text-[var(--heading)]">{service.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{service.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="portals" className="section-shell border-t border-white/[0.06] bg-[#040812]">
+      <section id="portals" className="section-shell border-t border-[var(--border)] bg-[var(--section-bg-alt)]">
         <div className="site-container">
           <SectionHeading
             kicker="Portals"
@@ -338,23 +338,23 @@ export function LandingSections() {
               >
                 <Link
                   href={portal.href}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-[linear-gradient(150deg,rgba(255,255,255,0.05),rgba(255,255,255,0.015))] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#D9A441]/30 hover:shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)] sm:p-7"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[linear-gradient(150deg,rgba(255,255,255,0.05),rgba(255,255,255,0.015))] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#D9A441]/30 hover:shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)] sm:p-7"
                 >
                   <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
                   <div className="flex items-start justify-between gap-4">
                     <span className={`grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br ${portal.tone} ${portal.text} shadow-lg`}>
                       <portal.icon className="h-6 w-6" />
                     </span>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/25">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-[var(--faint)]">
                       0{index + 1}
                     </span>
                   </div>
                   <p className="mt-7 text-[10px] font-bold uppercase tracking-[0.22em] text-[#D9A441]/80">
                     {portal.eyebrow}
                   </p>
-                  <h3 className="mt-2 text-2xl font-bold tracking-tight text-white">{portal.title}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-6 text-white/[0.48]">{portal.desc}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white/70 transition group-hover:text-[#F4C76A]">
+                  <h3 className="mt-2 text-2xl font-bold tracking-tight text-[var(--heading)]">{portal.title}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-6 text-[var(--muted)]">{portal.desc}</p>
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--heading)] transition group-hover:text-[#F4C76A]">
                     Sign in <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                   </span>
                 </Link>
@@ -364,7 +364,7 @@ export function LandingSections() {
         </div>
       </section>
 
-      <section id="trust" className="section-shell border-t border-white/[0.06] bg-[#050814]">
+      <section id="trust" className="section-shell border-t border-[var(--border)] bg-[var(--section-bg)]">
         <div className="site-container">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <SectionHeading
@@ -385,13 +385,13 @@ export function LandingSections() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ delay: index * 0.05, duration: 0.45 }}
-                  className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5"
+                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-5"
                 >
                   <span className="grid h-9 w-9 place-items-center rounded-lg border border-[#2DD4BF]/[0.15] bg-[#2DD4BF]/[0.06] text-[#2DD4BF]">
                     <item.icon className="h-4 w-4" />
                   </span>
-                  <p className="mt-4 text-sm font-semibold text-white">{item.name}</p>
-                  <p className="mt-1.5 text-xs leading-5 text-white/[0.38]">{item.detail}</p>
+                  <p className="mt-4 text-sm font-semibold text-[var(--heading)]">{item.name}</p>
+                  <p className="mt-1.5 text-xs leading-5 text-[var(--heading)]">{item.detail}</p>
                 </motion.div>
               ))}
             </div>
@@ -399,7 +399,7 @@ export function LandingSections() {
         </div>
       </section>
 
-      <section className="relative border-t border-white/[0.06] bg-[#040812] py-20 sm:py-28">
+      <section className="relative border-t border-[var(--border)] bg-[var(--section-bg-alt)] py-20 sm:py-28">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(217,164,65,0.08),transparent_58%)]" />
         <div className="site-container relative">
           <motion.div
@@ -412,10 +412,10 @@ export function LandingSections() {
             <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-[#D9A441]/10" />
             <div className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full border border-[#2DD4BF]/10" />
             <p className="section-kicker justify-center">Start here</p>
-            <h2 className="mx-auto mt-4 max-w-3xl font-sora text-3xl font-bold leading-[1.06] tracking-[-0.04em] text-white sm:text-5xl">
+            <h2 className="mx-auto mt-4 max-w-3xl font-sora text-3xl font-bold leading-[1.06] tracking-[-0.04em] text-[var(--heading)] sm:text-5xl">
               Ready to run your campus from one place?
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/[0.48] sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[var(--muted)] sm:text-lg">
               Open the Bismi College campus portal and bring attendance, tests, fees, homework, and parent communication together.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -424,7 +424,7 @@ export function LandingSections() {
               </Link>
               <Link
                 href="#platform"
-                className="btn border border-white/10 bg-white/[0.03] text-white/75 hover:border-[#2DD4BF]/30 hover:text-white"
+                className="btn border border-[var(--border)] bg-[var(--surface-2)] text-[var(--heading)] hover:border-[#2DD4BF]/30 hover:text-[var(--heading)]"
               >
                 Review the platform
               </Link>

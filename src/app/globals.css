@@ -2,47 +2,108 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------- Semantic design tokens (light by default) ---------- */
 :root {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --bg: #f8fafc;
-  --bg-soft: rgba(255, 255, 255, 0.82);
-  --text: #0f172a;
-  --muted: #64748b;
-  --border: rgba(148, 163, 184, 0.28);
-  --glass-edge: rgba(255, 255, 255, 0.9);
-  --glass-shadow: rgba(15, 23, 42, 0.08);
-  --panel: rgba(255, 255, 255, 0.72);
-  --panel-strong: rgba(255, 255, 255, 0.88);
-  --scanline: rgba(53, 99, 255, 0.05);
+  --bg: #f6f8fb;
+  --bg-soft: rgba(255, 255, 255, 0.86);
+  --text: #0b1220;
+  --heading: #0b1220;
+  --muted: #5b6b82;
+  --faint: #8a97a8;
+  --border: rgba(100, 116, 139, 0.22);
+  --border-strong: rgba(100, 116, 139, 0.34);
+  --surface-1: #ffffff;
+  --surface-2: #f7f9fc;
+  --surface-3: #eef2f7;
+  --chip-bg: #ffffff;
+  --chip-text: #0b1220;
+  --section-bg: #ffffff;
+  --section-bg-alt: #f5f8fb;
+  --footer-bg: #f1f4f9;
+  --glass-edge: rgba(255, 255, 255, 0.92);
+  --glass-shadow: rgba(15, 23, 42, 0.06);
+  --panel: rgba(255, 255, 255, 0.74);
+  --panel-strong: rgba(255, 255, 255, 0.9);
+  --scanline: rgba(53, 99, 255, 0.04);
   --glow-purple: rgba(191, 96, 255, 0.12);
+  --gold-ink: #9a6b12;
+  --gold-light: #f4c76a;
+  --teal-ink: #0f766e;
+  --teal-light: #22d3ee;
+  --sweep-from: #0b1220;
+  --chart-grid: rgba(100, 116, 139, 0.16);
+  --chart-axis: #64748b;
+  --tooltip-bg: #ffffff;
+  --tooltip-text: #0b1220;
 }
 
 .light {
-  --bg: #f8fafc;
-  --bg-soft: rgba(255, 255, 255, 0.82);
-  --text: #0f172a;
-  --muted: #64748b;
-  --border: rgba(148, 163, 184, 0.28);
-  --glass-edge: rgba(255, 255, 255, 0.9);
-  --glass-shadow: rgba(15, 23, 42, 0.08);
-  --panel: rgba(255, 255, 255, 0.72);
-  --panel-strong: rgba(255, 255, 255, 0.88);
-  --scanline: rgba(53, 99, 255, 0.05);
+  --bg: #f6f8fb;
+  --bg-soft: rgba(255, 255, 255, 0.86);
+  --text: #0b1220;
+  --heading: #0b1220;
+  --muted: #5b6b82;
+  --faint: #8a97a8;
+  --border: rgba(100, 116, 139, 0.22);
+  --border-strong: rgba(100, 116, 139, 0.34);
+  --surface-1: #ffffff;
+  --surface-2: #f7f9fc;
+  --surface-3: #eef2f7;
+  --chip-bg: #ffffff;
+  --chip-text: #0b1220;
+  --section-bg: #ffffff;
+  --section-bg-alt: #f5f8fb;
+  --footer-bg: #f1f4f9;
+  --glass-edge: rgba(255, 255, 255, 0.92);
+  --glass-shadow: rgba(15, 23, 42, 0.06);
+  --panel: rgba(255, 255, 255, 0.74);
+  --panel-strong: rgba(255, 255, 255, 0.9);
+  --scanline: rgba(53, 99, 255, 0.04);
   --glow-purple: rgba(191, 96, 255, 0.12);
+  --gold-ink: #9a6b12;
+  --gold-light: #f4c76a;
+  --teal-ink: #0f766e;
+  --teal-light: #22d3ee;
+  --sweep-from: #0b1220;
+  --chart-grid: rgba(100, 116, 139, 0.16);
+  --chart-axis: #64748b;
+  --tooltip-bg: #ffffff;
+  --tooltip-text: #0b1220;
 }
 
 .dark {
   --bg: #040914;
   --bg-soft: rgba(7, 15, 31, 0.72);
   --text: #f5f8ff;
+  --heading: #f5f8ff;
   --muted: #9aa9c4;
+  --faint: rgba(151, 170, 205, 0.35);
   --border: rgba(151, 170, 205, 0.18);
-  --glass-edge: rgba(172, 205, 255, 0.16);
-  --glass-shadow: rgba(0, 0, 0, 0.58);
+  --border-strong: rgba(151, 170, 205, 0.34);
+  --surface-1: rgba(12, 22, 45, 0.56);
+  --surface-2: rgba(255, 255, 255, 0.025);
+  --surface-3: #0a1424;
+  --chip-bg: rgba(255, 255, 255, 0.07);
+  --chip-text: #f5f8ff;
+  --section-bg: #050814;
+  --section-bg-alt: #040812;
+  --footer-bg: #030711;
+  --glass-edge: rgba(172, 205, 255, 0.14);
+  --glass-shadow: rgba(0, 0, 0, 0.6);
   --panel: rgba(12, 22, 45, 0.56);
   --panel-strong: rgba(14, 25, 51, 0.72);
   --scanline: rgba(90, 211, 255, 0.12);
   --glow-purple: rgba(191, 96, 255, 0.28);
+  --gold-ink: #f4c76a;
+  --gold-light: #f4c76a;
+  --teal-ink: #2dd4bf;
+  --teal-light: #2dd4bf;
+  --sweep-from: #ffffff;
+  --chart-grid: rgba(120, 140, 200, 0.15);
+  --chart-axis: #94a3c4;
+  --tooltip-bg: rgba(20, 28, 54, 0.92);
+  --tooltip-text: #fff;
 }
 .dark .glass {
   box-shadow:
@@ -157,9 +218,9 @@ body::after {
 
 .site-container {
   width: 100%;
-  max-width: 1400px;
+  max-width: none;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  padding-inline: clamp(0.75rem, 2vw, 1.75rem);
 }
 
 .section-shell {
@@ -176,14 +237,14 @@ body::after {
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--college-gold);
+  color: var(--gold-ink);
 }
 
 .section-kicker::before {
   content: "";
   width: 1.5rem;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--college-gold));
+  background: linear-gradient(90deg, transparent, var(--gold-ink));
 }
 
 .section-title {
@@ -192,7 +253,7 @@ body::after {
   line-height: 1.04;
   letter-spacing: -0.045em;
   font-weight: 700;
-  color: #fff;
+  color: var(--heading);
   text-wrap: balance;
 }
 
@@ -319,12 +380,12 @@ body::after {
   box-shadow: 0 18px 42px -16px rgba(217, 164, 65, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface-2);
   color: var(--text);
   border: 1px solid var(--border);
 }
 .btn-ghost:hover:not(:disabled) {
-  background: rgba(120, 140, 200, 0.1);
+  background: var(--surface-3);
   border-color: rgba(217, 164, 65, 0.28);
 }
 .btn-danger {
@@ -381,8 +442,8 @@ body::after {
 .badge-green { background: rgba(16, 185, 129, 0.15); color: #059669; }
 .badge-red { background: rgba(239, 68, 68, 0.15); color: #dc2626; }
 .badge-amber { background: rgba(245, 158, 11, 0.15); color: #d97706; }
-.badge-blue { background: rgba(34, 211, 238, 0.14); color: #22d3ee; }
-.badge-gray { background: rgba(100, 116, 139, 0.15); color: #64748b; }
+.badge-blue { background: rgba(34, 211, 238, 0.14); color: var(--teal-ink); }
+.badge-gray { background: rgba(100, 116, 139, 0.15); color: var(--muted); }
 
 /* ---------- Table ---------- */
 .table-wrap {
@@ -966,7 +1027,7 @@ html[data-ui="classic"] .textarea:focus {
 }
 
 .heading-gradient-sweep {
-  background: linear-gradient(108deg, #ffffff 0%, #ffffff 36%, #f4c76a 68%, #2dd4bf 100%);
+  background: linear-gradient(108deg, var(--sweep-from) 0%, var(--sweep-from) 36%, var(--gold-light) 68%, var(--teal-light) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

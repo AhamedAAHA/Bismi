@@ -5,7 +5,7 @@ import { Footer } from "@/components/landing/Footer";
 
 export default function LandingPage() {
   return (
-    <main className="relative min-h-screen overflow-x-clip pt-16 md:pt-24">
+    <main className="relative min-h-screen overflow-x-clip">
       <Navbar />
       <Hero />
       <LandingSections />

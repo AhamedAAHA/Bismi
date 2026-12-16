@@ -47,11 +47,11 @@ export function Hero() {
               initial={reduceMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 font-sans text-[clamp(2.35rem,5.2vw,4.9rem)] font-extrabold leading-[1.01] tracking-[-0.055em] text-white"
+              className="mt-6 font-sans text-[clamp(2.35rem,5.2vw,4.9rem)] font-extrabold leading-[1.01] tracking-[-0.055em] text-[var(--heading)]"
             >
               <span className="block">One campus.</span>
               <span className="heading-gradient-sweep block">Every detail.</span>
-              <span className="block text-white/90">One workspace.</span>
+              <span className="block text-[var(--text)]">One workspace.</span>
             </motion.h1>
 
             <motion.div
@@ -60,7 +60,7 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
               className="mt-6 flex min-h-9 items-center gap-3 text-lg sm:text-xl"
             >
-              <span className="shrink-0 text-white/[0.45]">Built for</span>
+              <span className="shrink-0 text-[var(--muted)]">Built for</span>
               <span className="relative h-9 w-[190px] overflow-hidden sm:w-[250px]">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
@@ -98,7 +98,7 @@ export function Hero() {
               </Link>
               <Link
                 href="#platform"
-                className="btn border border-white/10 bg-white/[0.04] text-white/80 hover:border-[#2DD4BF]/30 hover:bg-white/[0.07] hover:text-white"
+                className="btn border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] hover:border-[#2DD4BF]/30 hover:bg-[var(--surface-3)] hover:text-[var(--text)]"
               >
                 Explore the platform
               </Link>
@@ -108,7 +108,7 @@ export function Hero() {
               initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.42 }}
-              className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-white/[0.42]"
+              className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-[var(--muted)]"
             >
               <span className="flex items-center gap-2">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#2DD4BF]/70" />

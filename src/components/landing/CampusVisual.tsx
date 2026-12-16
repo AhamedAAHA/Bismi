@@ -79,10 +79,10 @@ export function CampusVisual() {
 
           {!webgl && (
             <div className="absolute inset-[26%] grid place-items-center">
-              <div className="grid h-full w-full place-items-center rounded-full border border-[#D9A441]/[0.22] bg-[#081326]/[0.88] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_80px_rgba(217,164,65,0.16),0_30px_80px_rgba(0,0,0,0.4)] backdrop-blur-xl">
+              <div className="grid h-full w-full place-items-center rounded-full border border-[#D9A441]/[0.22] bg-[var(--surface-3)] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_80px_rgba(217,164,65,0.16),0_30px_80px_rgba(0,0,0,0.4)] backdrop-blur-xl">
                 <div className="translate-y-1 text-center">
                   <Logo size="lg" showText={false} className="scale-150" />
-                  <p className="mt-4 text-[7px] font-bold uppercase tracking-[0.28em] text-[#F4C76A]/[0.65]">
+                  <p className="mt-4 text-[7px] font-bold uppercase tracking-[0.28em] text-[var(--gold-ink)]">
                     Campus core
                   </p>
                 </div>
@@ -102,27 +102,27 @@ export function CampusVisual() {
         <CampusCore />
       </SceneCanvas>
 
-      <div className="campus-float absolute left-0 top-[18%] hidden max-w-[190px] items-center gap-3 rounded-2xl border border-white/10 bg-[#071120]/80 p-3 shadow-2xl shadow-black/30 backdrop-blur-xl sm:flex">
+      <div className="campus-float absolute left-0 top-[18%] hidden max-w-[190px] items-center gap-3 rounded-2xl border-[var(--border)] bg-[var(--chip-bg)] p-3 shadow-[0_0_40px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:flex">
         <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#2DD4BF]/[0.12] text-[#2DD4BF]">
           <BadgeCheck className="h-4 w-4" />
         </span>
         <span>
-          <span className="block text-[11px] font-semibold text-white">Attendance synced</span>
-          <span className="block text-[10px] text-white/[0.35]">Grade 10 · Today</span>
+          <span className="block text-[11px] font-semibold text-[var(--heading)]">Attendance synced</span>
+          <span className="block text-[10px] text-[var(--muted)]">Grade 10 · Today</span>
         </span>
       </div>
 
-      <div className="campus-float-delayed absolute bottom-[20%] right-0 hidden max-w-[200px] items-center gap-3 rounded-2xl border border-white/10 bg-[#071120]/80 p-3 shadow-2xl shadow-black/30 backdrop-blur-xl sm:flex">
+      <div className="campus-float-delayed absolute bottom-[20%] right-0 hidden max-w-[200px] items-center gap-3 rounded-2xl border-[var(--border)] bg-[var(--chip-bg)] p-3 shadow-[0_0_40px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:flex">
         <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#D9A441]/[0.12] text-[#D9A441]">
           <ReceiptText className="h-4 w-4" />
         </span>
         <span>
-          <span className="block text-[11px] font-semibold text-white">Receipt generated</span>
-          <span className="block text-[10px] text-white/[0.35]">Fees · Term 2</span>
+          <span className="block text-[11px] font-semibold text-[var(--heading)]">Receipt generated</span>
+          <span className="block text-[10px] text-[var(--muted)]">Fees · Term 2</span>
         </span>
       </div>
 
-      <div className="absolute bottom-1 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-[#071120]/70 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/[0.35] backdrop-blur-md">
+      <div className="absolute bottom-1 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border-[var(--border)] bg-[var(--chip-bg)] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--muted)] backdrop-blur-md">
         <CalendarCheck2 className="h-3 w-3 text-[#2DD4BF]" />
         Live campus core
       </div>

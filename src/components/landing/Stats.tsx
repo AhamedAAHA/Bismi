@@ -44,10 +44,10 @@ export function Stats() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.5 + index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-3.5 backdrop-blur-sm"
+          className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-3.5 backdrop-blur-sm"
         >
           <div className="flex items-center justify-between gap-2">
-            <p className="text-2xl font-extrabold tracking-tight text-white">
+            <p className="text-2xl font-extrabold tracking-tight text-[var(--heading)]">
               {stat.suffix === "/7" ? (
                 <>
                   24<span className="text-[#2DD4BF]">/7</span>
@@ -58,10 +58,10 @@ export function Stats() {
             </p>
             <stat.icon className="h-4 w-4 text-[#D9A441]/75" />
           </div>
-          <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50">
+          <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
             {stat.label}
           </p>
-          <p className="mt-1 hidden text-[11px] leading-4 text-white/[0.28] sm:block">{stat.detail}</p>
+          <p className="mt-1 hidden text-[11px] leading-4 text-[var(--muted)] sm:block">{stat.detail}</p>
         </motion.div>
       ))}
     </div>

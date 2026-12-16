@@ -50,10 +50,10 @@ export default function StudentDashboard() {
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chart}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(120,140,200,0.15)" />
-                  <XAxis dataKey="name" stroke="#94a3c4" fontSize={11} />
-                  <YAxis stroke="#94a3c4" fontSize={12} domain={[0, 100]} />
-                  <Tooltip contentStyle={{ borderRadius: 12, border: "none", background: "rgba(20,28,54,0.92)", color: "#fff" }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+                <XAxis dataKey="name" stroke="var(--chart-axis)" fontSize={11} />
+                <YAxis stroke="var(--chart-axis)" fontSize={12} domain={[0, 100]} />
+                <Tooltip contentStyle={{ borderRadius: 12, border: "none", background: "var(--tooltip-bg)", color: "var(--tooltip-text)" }} />
                   <Line type="monotone" dataKey="pct" stroke="#06b6d4" strokeWidth={3} dot={{ r: 4 }} />
                 </LineChart>
               </ResponsiveContainer>

@@ -40,10 +40,10 @@ export default function ParentMarks() {
                       <div className="h-52">
                         <ResponsiveContainer width="100%" height="100%">
                           <BarChart data={child.subjects}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(120,140,200,0.15)" />
-                            <XAxis dataKey="subject" stroke="#94a3c4" fontSize={11} />
-                            <YAxis stroke="#94a3c4" fontSize={12} domain={[0, 100]} />
-                            <Tooltip contentStyle={{ borderRadius: 12, border: "none", background: "rgba(20,28,54,0.92)", color: "#fff" }} />
+                            <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+                            <XAxis dataKey="subject" stroke="var(--chart-axis)" fontSize={11} />
+                            <YAxis stroke="var(--chart-axis)" fontSize={12} domain={[0, 100]} />
+                            <Tooltip contentStyle={{ borderRadius: 12, border: "none", background: "var(--tooltip-bg)", color: "var(--tooltip-text)" }} />
                             <Bar dataKey="avg" fill="#3563ff" radius={[8, 8, 0, 0]} />
                           </BarChart>
                         </ResponsiveContainer>
@@ -56,10 +56,10 @@ export default function ParentMarks() {
                       <div className="h-52">
                         <ResponsiveContainer width="100%" height="100%">
                           <BarChart data={child.trend}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(120,140,200,0.15)" />
-                            <XAxis dataKey="name" stroke="#94a3c4" fontSize={10} />
-                            <YAxis stroke="#94a3c4" fontSize={12} domain={[0, 100]} />
-                            <Tooltip contentStyle={{ borderRadius: 12, border: "none", background: "rgba(20,28,54,0.92)", color: "#fff" }} />
+                            <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+                            <XAxis dataKey="name" stroke="var(--chart-axis)" fontSize={10} />
+                            <YAxis stroke="var(--chart-axis)" fontSize={12} domain={[0, 100]} />
+                            <Tooltip contentStyle={{ borderRadius: 12, border: "none", background: "var(--tooltip-bg)", color: "var(--tooltip-text)" }} />
                             <Bar dataKey="pct" fill="#06b6d4" radius={[8, 8, 0, 0]} />
                           </BarChart>
                         </ResponsiveContainer>

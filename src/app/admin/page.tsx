@@ -60,11 +60,11 @@ export default function AdminDashboard() {
                     <stop offset="95%" stopColor="#3563ff" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(120,140,200,0.15)" />
-                <XAxis dataKey="day" stroke="#94a3c4" fontSize={12} />
-                <YAxis stroke="#94a3c4" fontSize={12} allowDecimals={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+                <XAxis dataKey="day" stroke="var(--chart-axis)" fontSize={12} />
+                <YAxis stroke="var(--chart-axis)" fontSize={12} allowDecimals={false} />
                 <Tooltip
-                  contentStyle={{ borderRadius: 12, border: "none", background: "rgba(20,28,54,0.92)", color: "#fff" }}
+                  contentStyle={{ borderRadius: 12, border: "none", background: "var(--tooltip-bg)", color: "var(--tooltip-text)" }}
                 />
                 <Area type="monotone" dataKey="present" stroke="#3563ff" strokeWidth={2.5} fill="url(#att)" />
               </AreaChart>
