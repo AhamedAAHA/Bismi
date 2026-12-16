@@ -8,16 +8,16 @@ import { Ticker } from "./Ticker";
 import { Stats } from "./Stats";
 import { CampusVisual } from "./CampusVisual";
 
-const headlines = ["One campus.", "Every detail.", "One workspace."];
+const tailWords = ["workspace.", "vision.", "future.", "success."];
 
 export function Hero() {
-  const [headlineIdx, setHeadlineIdx] = useState(0);
+  const [tailIdx, setTailIdx] = useState(0);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (reduceMotion) return;
     const id = window.setInterval(() => {
-      setHeadlineIdx((prev) => (prev + 1) % headlines.length);
+      setTailIdx((prev) => (prev + 1) % tailWords.length);
     }, 3000);
     return () => window.clearInterval(id);
   }, [reduceMotion]);
@@ -47,20 +47,29 @@ export function Hero() {
               initial={reduceMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 font-sans text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold leading-[1.02] tracking-[-0.055em] text-[var(--heading)]"
+              className="mt-6 font-sans text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold leading-[1.02] tracking-[-0.055em] text-[var(--heading)] whitespace-pre-wrap"
             >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={headlineIdx}
-                  initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, y: -16 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="block whitespace-pre-wrap"
-                >
-                  {headlines[headlineIdx]}
-                </motion.span>
-              </AnimatePresence>
+              <motion.span
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.75 }}
+              >
+                <span className="text-[var(--heading)]">One campus.</span>{" "}
+                <span className="heading-gradient-sweep">Every detail.</span>{" "}
+                <span className="text-[var(--heading)]">One </span>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={tailIdx}
+                    initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    className="text-[var(--gold-light)] font-extrabold"
+                  >
+                    {tailWords[tailIdx]}
+                  </motion.span>
+                </AnimatePresence>
+              </motion.span>
             </motion.h1>
 
             <motion.p
