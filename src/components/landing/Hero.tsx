@@ -8,7 +8,7 @@ import { Ticker } from "./Ticker";
 import { Stats } from "./Stats";
 import { CampusVisual } from "./CampusVisual";
 
-const tailWords = ["workspace.", "vision.", "future.", "success."];
+const tailWords = ["workspace.", "portal.", "platform.", "hub."];
 
 export function Hero() {
   const [tailIdx, setTailIdx] = useState(0);
@@ -47,29 +47,30 @@ export function Hero() {
               initial={reduceMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 font-sans text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold leading-[1.02] tracking-[-0.055em] text-[var(--heading)] whitespace-pre-wrap"
+              className="mt-6 font-sans text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold leading-[1.02] tracking-[-0.055em] text-[var(--heading)]"
             >
-              <motion.span
-                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.75 }}
-              >
-                <span className="text-[var(--heading)]">One campus.</span>{" "}
-                <span className="heading-gradient-sweep">Every detail.</span>{" "}
+              <span className="block">One campus.</span>
+              <span className="block heading-gradient-sweep">Every detail.</span>
+              <span className="inline-flex items-baseline gap-x-1">
                 <span className="text-[var(--heading)]">One </span>
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={tailIdx}
-                    initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-[var(--gold-light)] font-extrabold"
-                  >
-                    {tailWords[tailIdx]}
-                  </motion.span>
-                </AnimatePresence>
-              </motion.span>
+                <div className="relative inline-grid align-baseline overflow-hidden">
+                  <span className="col-start-1 row-start-1 invisible whitespace-nowrap">
+                    workspace.
+                  </span>
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={tailIdx}
+                      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      className="col-start-1 row-start-1 text-[var(--gold-ink)] whitespace-nowrap"
+                    >
+                      {tailWords[tailIdx]}
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
+              </span>
             </motion.h1>
 
             <motion.p
