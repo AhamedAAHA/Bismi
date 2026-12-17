@@ -43,35 +43,33 @@ export function Hero() {
               <ArrowRight className="h-3 w-3 text-[#2DD4BF]/50" />
             </motion.div>
 
-            <motion.h1
-              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 font-sans text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold leading-[1.02] tracking-[-0.055em] text-[var(--heading)]"
-            >
-              <span className="block">One campus.</span>
-              <span className="block heading-gradient-sweep">Every detail.</span>
-              <span className="inline-flex items-baseline gap-x-1">
-                <span className="text-[var(--heading)]">One </span>
-                <div className="relative inline-grid align-baseline overflow-hidden">
-                  <span className="col-start-1 row-start-1 invisible whitespace-nowrap">
-                    workspace.
-                  </span>
+            <h1 className="font-sora font-bold tracking-[-0.04em]">
+              <span
+                className="heading-gradient-sweep block whitespace-nowrap text-[clamp(2.6rem,5vw,5.2rem)] leading-[1.05]"
+              >
+                One campus.
+              </span>
+              <span className="mt-1 block text-[clamp(2rem,3.8vw,4rem)] leading-[1.12]">
+                <span className="heading-gradient-sweep">Every detail. </span>
+                <span className="text-[0.38em] font-medium tracking-normal text-[var(--muted)]">
+                  One{" "}
+                </span>
+                <span className="relative inline-block min-w-[16ch] overflow-hidden align-baseline">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.span
                       key={tailIdx}
-                      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                      className="col-start-1 row-start-1 text-[var(--gold-ink)] whitespace-nowrap"
+                      initial={reduceMotion ? false : { y: 32, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={reduceMotion ? undefined : { y: -32, opacity: 0 }}
+                      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                      className="text-[var(--gold-ink)] inline-block whitespace-nowrap font-extrabold"
                     >
                       {tailWords[tailIdx]}
                     </motion.span>
                   </AnimatePresence>
-                </div>
+                </span>
               </span>
-            </motion.h1>
+            </h1>
 
             <motion.p
               initial={reduceMotion ? false : { opacity: 0, y: 14 }}
