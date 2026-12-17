@@ -23,14 +23,14 @@ export function Hero() {
   }, [reduceMotion]);
 
   return (
-    <section className="relative isolate overflow-hidden">
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-16 md:pt-24">
       <div className="santra-ambient-glow pointer-events-none absolute inset-0 opacity-80" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D9A441]/30 to-transparent" />
 
       <Ticker />
 
-      <div className="site-container relative z-10">
-        <div className="grid min-h-screen items-center gap-10 py-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(440px,0.98fr)] lg:gap-8 lg:py-16">
+      <div className="site-container relative z-10 flex flex-1 items-center">
+        <div className="grid w-full items-center gap-10 py-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(440px,0.98fr)] lg:gap-8 lg:py-14">
           <div className="max-w-3xl lg:max-w-4xl">
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
@@ -43,18 +43,21 @@ export function Hero() {
               <ArrowRight className="h-3 w-3 text-[#2DD4BF]/50" />
             </motion.div>
 
-            <h1 className="font-sora font-bold tracking-[-0.04em]">
+            <h1 className="mt-5 sm:mt-6 font-sora font-bold tracking-[-0.04em]">
               <span
-                className="heading-gradient-sweep block whitespace-nowrap text-[clamp(2.6rem,5vw,5.2rem)] leading-[1.05]"
+                className="heading-gradient-sweep block whitespace-nowrap text-[clamp(2.6rem,5vw,5.2rem)] leading-[1.08]"
               >
                 One campus.
               </span>
-              <span className="mt-1 block text-[clamp(2rem,3.8vw,4rem)] leading-[1.12]">
+              <span className="mt-1.5 block text-[clamp(2rem,3.8vw,4rem)] leading-[1.08]">
                 <span className="heading-gradient-sweep">Every detail. </span>
                 <span className="text-[0.38em] font-medium tracking-normal text-[var(--muted)]">
                   One{" "}
                 </span>
-                <span className="relative inline-block min-w-[16ch] overflow-hidden align-baseline">
+                <span className="relative inline-grid align-baseline overflow-hidden">
+                  <span className="col-start-1 row-start-1 invisible whitespace-nowrap">
+                    workspace.
+                  </span>
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.span
                       key={tailIdx}
@@ -62,7 +65,7 @@ export function Hero() {
                       animate={{ y: 0, opacity: 1 }}
                       exit={reduceMotion ? undefined : { y: -32, opacity: 0 }}
                       transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                      className="text-[var(--gold-ink)] inline-block whitespace-nowrap font-extrabold"
+                      className="col-start-1 row-start-1 text-[var(--gold-ink)] whitespace-nowrap font-extrabold"
                     >
                       {tailWords[tailIdx]}
                     </motion.span>
