@@ -18,20 +18,20 @@ export function Hero() {
     if (reduceMotion) return;
     const id = window.setInterval(() => {
       setTailIdx((prev) => (prev + 1) % tailWords.length);
-    }, 3200);
+    }, 3000);
     return () => window.clearInterval(id);
   }, [reduceMotion]);
 
   return (
-    <section className="relative isolate overflow-hidden pt-[var(--nav-h)]">
+    <section className="relative isolate overflow-hidden">
       <div className="santra-ambient-glow pointer-events-none absolute inset-0 opacity-80" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D9A441]/30 to-transparent" />
 
       <Ticker />
 
       <div className="site-container relative z-10">
-        <div className="grid min-h-[calc(100svh-var(--nav-h)-3.5rem)] items-center gap-10 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:py-12">
-          <div className="max-w-4xl">
+        <div className="grid min-h-screen items-center gap-10 py-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(440px,0.98fr)] lg:gap-8 lg:py-16">
+          <div className="max-w-3xl lg:max-w-4xl">
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -43,32 +43,33 @@ export function Hero() {
               <ArrowRight className="h-3 w-3 text-[#2DD4BF]/50" />
             </motion.div>
 
-            <motion.h1
-              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 font-sora font-bold tracking-[-0.045em] text-[clamp(2.4rem,4.8vw,4.75rem)] leading-[1.06] text-[var(--heading)]"
-            >
-              <span className="block">One campus.</span>
-              <span className="block heading-gradient-sweep">Every detail.</span>
-              <span className="block">
-                <span className="text-[var(--heading)]">One </span>
-                <span className="relative inline-block overflow-hidden align-baseline pb-[0.14em] -mb-[0.14em]">
+            <h1 className="font-sora font-bold tracking-[-0.04em]">
+              <span
+                className="heading-gradient-sweep block whitespace-nowrap text-[clamp(2.6rem,5vw,5.2rem)] leading-[1.05]"
+              >
+                One campus.
+              </span>
+              <span className="mt-1 block text-[clamp(2rem,3.8vw,4rem)] leading-[1.12]">
+                <span className="heading-gradient-sweep">Every detail. </span>
+                <span className="text-[0.38em] font-medium tracking-normal text-[var(--muted)]">
+                  One{" "}
+                </span>
+                <span className="relative inline-block min-w-[16ch] overflow-hidden align-baseline">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.span
                       key={tailIdx}
-                      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={reduceMotion ? undefined : { opacity: 0, y: -24 }}
+                      initial={reduceMotion ? false : { y: 32, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={reduceMotion ? undefined : { y: -32, opacity: 0 }}
                       transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                      className="text-[var(--accent-gold)] inline-block whitespace-nowrap font-extrabold"
+                      className="text-[var(--gold-ink)] inline-block whitespace-nowrap font-extrabold"
                     >
                       {tailWords[tailIdx]}
                     </motion.span>
                   </AnimatePresence>
                 </span>
               </span>
-            </motion.h1>
+            </h1>
 
             <motion.p
               initial={reduceMotion ? false : { opacity: 0, y: 14 }}
@@ -86,12 +87,12 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4"
             >
-              <Link href="/login" className="btn btn-primary px-6 py-3 text-base sm:text-lg">
+              <Link href="/login" className="btn btn-primary px-5 py-2.5 text-base sm:text-lg">
                 Open Campus Portal <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="#platform"
-                className="btn btn-ghost px-6 py-3 text-base sm:text-lg hover:border-[#2DD4BF]/30 hover:bg-[var(--surface-3)] hover:text-[var(--text)]"
+                className="btn border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] px-5 py-2.5 text-base sm:text-lg hover:border-[#2DD4BF]/30 hover:bg-[var(--surface-3)] hover:text-[var(--text)]"
               >
                 Explore the platform
               </Link>
@@ -104,26 +105,26 @@ export function Hero() {
               className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm sm:text-base leading-tight text-[var(--muted)]"
             >
               <span className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-[var(--accent-teal)]/70" />
+                <ShieldCheck className="h-4 w-4 text-[#2DD4BF]/70" />
                 Role-based access
               </span>
               <span className="flex items-center gap-2">
-                <LockKeyhole className="h-4 w-4 text-[var(--accent-teal)]/70" />
+                <LockKeyhole className="h-4 w-4 text-[#2DD4BF]/70" />
                 Secure sessions
               </span>
               <span className="flex items-center gap-2">
-                <Zap className="h-4 w-4 text-[var(--accent-gold)]/80" />
+                <Zap className="h-4 w-4 text-[#D9A441]/80" />
                 Real-time updates
               </span>
             </motion.div>
+
+            <Stats />
           </div>
 
-          <div className="relative mx-auto w-full max-w-[720px] lg:mx-0 lg:max-w-[640px]">
+          <div className="relative mx-auto w-full max-w-[720px] lg:mx-0 lg:max-w-none">
             <CampusVisual />
           </div>
         </div>
-
-        <Stats />
       </div>
     </section>
   );

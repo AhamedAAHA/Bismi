@@ -46,7 +46,7 @@ export function Footer() {
             { value: "100%", label: "Digital records" },
           ].map((stat) => (
             <div key={stat.label} className="flex flex-col items-center justify-center gap-1 px-3 py-5 text-center">
-              <span className="font-sora text-lg font-bold tabular-nums text-[var(--accent-teal)]">{stat.value}</span>
+              <span className="font-sora text-lg font-bold tabular-nums text-[#2DD4BF]">{stat.value}</span>
               <span className="type-caption text-[var(--muted)]">{stat.label}</span>
             </div>
           ))}
@@ -141,7 +141,7 @@ export function Footer() {
               </p>
               <a
                 href="mailto:hubaibahamedaaha@gmail.com"
-                className="inline-flex items-center gap-2 text-[var(--accent-gold)]/80 transition hover:text-[var(--accent-gold)]"
+                className="inline-flex items-center gap-2 text-[#D9A441]/80 transition hover:text-[#F4C76A]"
               >
                 <Mail className="h-3.5 w-3.5" />
                 Contact campus office

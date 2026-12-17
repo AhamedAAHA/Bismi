@@ -67,7 +67,7 @@ export function CampusVisual() {
             style={{ transform: "rotate(24deg) scaleY(0.42)" }}
           >
             <div className="campus-ring campus-ring-reverse absolute inset-0 rounded-full border border-[#D9A441]/[0.26]" />
-            <span className="absolute right-0 top-1/2 h-1.5 w-1.5 translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent-gold)] shadow-[0_0_14px_rgba(217,164,65,0.9)]" />
+            <span className="absolute right-0 top-1/2 h-1.5 w-1.5 translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D9A441] shadow-[0_0_14px_rgba(217,164,65,0.9)]" />
           </div>
 
           <div
@@ -79,7 +79,7 @@ export function CampusVisual() {
 
           {!webgl && (
             <div className="absolute inset-[26%] grid place-items-center">
-              <div className="grid h-full w-full place-items-center rounded-full border border-[#D9A441]/[0.22] bg-[var(--surface-3)] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_80px_rgba(217,164,65,0.16),0_0_40px_rgba(15,23,42,0.06)] backdrop-blur-xl">
+              <div className="grid h-full w-full place-items-center rounded-full border border-[#D9A441]/[0.22] bg-[var(--surface-3)] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_80px_rgba(217,164,65,0.16),0_30px_80px_rgba(0,0,0,0.4)] backdrop-blur-xl">
                 <div className="translate-y-1 text-center">
                   <Logo size="lg" showText={false} className="scale-150" />
                   <p className="mt-4 text-[7px] font-bold uppercase tracking-[0.28em] text-[var(--gold-ink)]">
@@ -103,7 +103,7 @@ export function CampusVisual() {
       </SceneCanvas>
 
       <div className="campus-float absolute left-0 top-[18%] hidden max-w-[190px] items-center gap-3 rounded-2xl border-[var(--border)] bg-[var(--chip-bg)] p-3 shadow-[0_0_40px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:flex">
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[var(--accent-teal)]/[0.12] text-[var(--accent-teal)]">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#2DD4BF]/[0.12] text-[#2DD4BF]">
           <BadgeCheck className="h-4 w-4" />
         </span>
         <span>
@@ -113,7 +113,7 @@ export function CampusVisual() {
       </div>
 
       <div className="campus-float-delayed absolute bottom-[20%] right-0 hidden max-w-[200px] items-center gap-3 rounded-2xl border-[var(--border)] bg-[var(--chip-bg)] p-3 shadow-[0_0_40px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:flex">
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[var(--accent-gold)]/[0.12] text-[var(--accent-gold)]">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#D9A441]/[0.12] text-[#D9A441]">
           <ReceiptText className="h-4 w-4" />
         </span>
         <span>
